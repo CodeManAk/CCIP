@@ -33,16 +33,21 @@ class CaseController extends Controller
     public function store(Request $request)
     {
          $request->validate([
+            'api_token'=>'',
             'case_number' => 'required|unique:cases,case_number',
             'title' => 'required|string',
             'case_type_id' => 'required|exists:case_types,id',
             'year' => 'required|integer',
             'filing_date' => 'required|date',
             'status' => 'required|in:pending,disposed',
+            'isPublic'=>'required|boolean',
             'description' => 'nullable|string',
         ]);
+        // $case = new Cases();
+        Cases::create($request->except('_token'));
 
-        Cases::create($request->all());
+        // Cases::create($request->all());
+
 
         return redirect()->route('admin.cases.index')->with('success', 'Case created successfully.');
     }

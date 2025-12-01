@@ -47,7 +47,9 @@ Route::get('/admin/add', [AdminController::class, 'showAddAdminForm'])->name('ad
 // Handle Add Admin Form Submission
 Route::post('/admin/add', [AdminController::class, 'storeAdmin'])->name('admin.add.store');
 
-
+Route::get('/temp/index', function () {
+    return view('temp.index');
+});
 
 //case controller routes
 Route::prefix('admin')->name('admin.')->group(function () {

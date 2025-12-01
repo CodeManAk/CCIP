@@ -7,4 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 class Cases extends Model
 {
     //
+    protected $fillable = [
+        'api_token',
+        'case_number',
+        'title',
+        'case_type_id',
+        'year',
+        'filing_date',
+        'status',
+        'isPublic',
+        'description',
+    ];
+
+    public function caseType()
+    {
+        return $this->belongsTo(CaseType::class, 'case_type_id');
+    }
 }

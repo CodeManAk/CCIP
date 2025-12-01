@@ -58,8 +58,8 @@
                 <a href="/admin/hearings">📅 Hearings</a>
                 <a href="/admin/judgments">⚖ Judgments</a>
                 <a href="/admin/parties">👥 Parties</a>
-                <a href="{{ route('admin.add.form') }}" class="btn btn-success mb-3">Add New Admin</a>
-                <a href="{{ route('admin.logout') }}" class="btn btn-danger mt-auto"
+                <a href="{{ route('admin.add.form') }}" class="btn btn-success mt-5">Add New Admin</a>
+                <a href="{{ route('admin.logout') }}" class="btn btn-danger mt-3 "
                     onclick="return confirm('Are you sure you want to logout?');">
                     Logout
                 </a>

@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         $this->call(AdminSeeder::class);
 
         // You can run other seeders here
-        // $this->call(OtherSeeder::class);
+        $this->call(CaseTypeSeeder::class);
+
+
     }
 }

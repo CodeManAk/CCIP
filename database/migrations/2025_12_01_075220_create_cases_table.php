@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('cases', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('case_number');
-            $table->string('title');
-            $table->unsignedBigInteger('case_type_id');
-            $table->integer('year');
-            $table->date('filing_date');
-            $table->enum('status', ['pending', 'disposed']);
+            $table->string('api_token', 80)->nullable();
+            $table->string('case_number')->required()->unique();
+            $table->string('title')->required();
+            $table->unsignedBigInteger('case_type_id')->required()->foreign()->references('id')->on('case_types');
+            $table->integer('year')->required();
+            $table->date('filing_date')->required();
+            $table->enum('status', ['pending', 'disposed'])->default('pending');
+            $table->enum('isPublic', ['1', '0'])->default('1');
             $table->text('description')->nullable();
             $table->timestamps();
 
