@@ -52,6 +52,8 @@ Route::post('/admin/add', [AdminController::class, 'storeAdmin'])->name('admin.a
 //case controller routes
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('cases', CaseController::class);
+
+
 });
 
 /* routes
@@ -65,3 +67,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 | PUT/PATCH | /admin/cases/{id}      | update  | admin.cases.update  |
 | DELETE    | /admin/cases/{id}      | destroy | admin.cases.destroy |
 */
+//view case details route
+Route::get('/admin/case/view/{id}', [CaseController::class, 'viewCase'])->name('admin.case.view');
+// Party creation for a case
+Route::get('/admin/case/{id}/party/create', [CasePartyController::class, 'create'])->name('admin.case.party.create');
+// Hearing creation for a case
+Route::get('/admin/case/{id}/hearing/create', [HearingController::class, 'create'])->name('admin.case.hearing.create');
+// Judgement creation for a case
+Route::get('/admin/case/{id}/judgement/create', [JudgementController::class, 'create'])->name('admin.case.judgement.create');

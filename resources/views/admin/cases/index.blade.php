@@ -26,21 +26,30 @@
                 <tr>
                     <td>{{ $case->case_number }}</td>
                     <td>{{ $case->title }}</td>
-                    <td>{{ $case->caseType->type_name ?? 'N/A' }}</td> 
+                    <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
                     <td>{{ $case->year }}</td>
                     <td>{{ ucfirst($case->status) }}</td>
                     <td>{{ $case->filing_date }}</td>
                     <td>
+                        <a href="{{ route('admin.case.view', $case->id) }}" class="btn btn-sm btn-info">View</a>
+
                         <a href="{{ route('admin.cases.edit', $case->id) }}" class="btn btn-sm btn-warning">Edit</a>
-                        <form action="{{ route('admin.cases.destroy', $case->id) }}" method="POST" style="display:inline-block;">
+
+                        <form action="{{ route('admin.cases.destroy', $case->id) }}" method="POST"
+                            style="display:inline-block;">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this case?')">Delete</button>
                         </form>
                     </td>
+
+
+
                 </tr>
             @empty
-                <tr><td colspan="7">No cases found.</td></tr>
+                <tr>
+                    <td colspan="7">No cases found.</td>
+                </tr>
             @endforelse
         </tbody>
     </table>

@@ -12,6 +12,13 @@ class CaseController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function viewCase($id)
+    {
+        $case = Cases::findOrFail($id);
+
+        return view('admin.cases.view', compact('case'));
+    }
+
     public function index()
     {
         $cases = Cases::with('caseType')->paginate(50);
@@ -40,14 +47,14 @@ class CaseController extends Controller
     {
         $request->validate([
             'api_token' => '',
-            'case_number' => ['required',Rule::unique('cases', 'case_number')],
-            'title'       => 'required|string|max:255',
+            'case_number' => ['required', Rule::unique('cases', 'case_number')],
+            'title' => 'required|string|max:255',
             'case_type_id' => 'required|integer|exists:case_types,id',
-            'year'         => 'required|integer|max:' . date('Y'),
-            'filing_date'  => 'required|date|before_or_equal:today',
-            'status'       => 'required|in:pending,disposed',
-            'isPublic'     => 'required|boolean',
-            'description'  => 'nullable|string'
+            'year' => 'required|integer|max:'.date('Y'),
+            'filing_date' => 'required|date|before_or_equal:today',
+            'status' => 'required|in:pending,disposed',
+            'isPublic' => 'required|boolean',
+            'description' => 'nullable|string',
         ]);
         // $case = new Cases();
         Cases::create($request->except('_token'));

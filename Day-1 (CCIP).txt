@@ -1,0 +1,11 @@
+Day-1 (CCIP)
+create all tables in database using migration
+create admin login page
+create admin Dashboard page
+add login authentication with validation
+add middleware in Dashboard
+add dynamic case details show page
+add new case in database 
+view single case page
+
+
