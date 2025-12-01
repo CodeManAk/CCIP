@@ -26,10 +26,10 @@
                 <tr>
                     <td>{{ $case->case_number }}</td>
                     <td>{{ $case->title }}</td>
-                    <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
+                    <td>{{ $case->caseType->type_name ?? 'N/A' }}</td> 
                     <td>{{ $case->year }}</td>
                     <td>{{ ucfirst($case->status) }}</td>
-                    <td>{{ $case->filing_date->format('Y-m-d') }}</td>
+                    <td>{{ $case->filing_date }}</td>
                     <td>
                         <a href="{{ route('admin.cases.edit', $case->id) }}" class="btn btn-sm btn-warning">Edit</a>
                         <form action="{{ route('admin.cases.destroy', $case->id) }}" method="POST" style="display:inline-block;">

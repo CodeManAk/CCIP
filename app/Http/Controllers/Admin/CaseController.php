@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
-use App\Models\CaseType;
 use Illuminate\Http\Request;
 
 class CaseController extends Controller
@@ -15,6 +14,7 @@ class CaseController extends Controller
     public function index()
     {
         $cases = Cases::with('caseType')->paginate(50);
+
         return view('admin.cases.index', compact('cases'));
     }
 
@@ -23,7 +23,11 @@ class CaseController extends Controller
      */
     public function create()
     {
-        $caseTypes = CaseType::all();
+        $case = Cases::find(1);
+        echo $case->caseType->type_name;
+        Cases::with('caseType')->get();
+
+
         return view('admin.cases.create', compact('caseTypes'));
     }
 
@@ -32,22 +36,21 @@ class CaseController extends Controller
      */
     public function store(Request $request)
     {
-         $request->validate([
-            'api_token'=>'',
+        $request->validate([
+            'api_token' => '',
             'case_number' => 'required|unique:cases,case_number',
             'title' => 'required|string',
             'case_type_id' => 'required|exists:case_types,id',
             'year' => 'required|integer',
             'filing_date' => 'required|date',
             'status' => 'required|in:pending,disposed',
-            'isPublic'=>'required|boolean',
+            'isPublic' => 'required|boolean',
             'description' => 'nullable|string',
         ]);
         // $case = new Cases();
         Cases::create($request->except('_token'));
 
         // Cases::create($request->all());
-
 
         return redirect()->route('admin.cases.index')->with('success', 'Case created successfully.');
     }
