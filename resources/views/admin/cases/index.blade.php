@@ -1,0 +1,49 @@
+@extends('layouts.admin')
+
+@section('content')
+    <h1>Cases</h1>
+
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    <a href="{{ route('admin.cases.create') }}" class="btn btn-primary mb-3">Add New Case</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Case Number</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Filing Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse($cases as $case)
+                <tr>
+                    <td>{{ $case->case_number }}</td>
+                    <td>{{ $case->title }}</td>
+                    <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
+                    <td>{{ $case->year }}</td>
+                    <td>{{ ucfirst($case->status) }}</td>
+                    <td>{{ $case->filing_date->format('Y-m-d') }}</td>
+                    <td>
+                        <a href="{{ route('admin.cases.edit', $case->id) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <form action="{{ route('admin.cases.destroy', $case->id) }}" method="POST" style="display:inline-block;">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this case?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="7">No cases found.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    {{ $cases->links() }}
+@endsection
