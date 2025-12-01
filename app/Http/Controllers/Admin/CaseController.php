@@ -23,10 +23,11 @@ class CaseController extends Controller
      */
     public function create()
     {
-        $case = Cases::find(1);
-        echo $case->caseType->type_name;
-        Cases::with('caseType')->get();
+        // $case = Cases::find(1);
+        // echo $case->caseType->type_name;
+        // Cases::with('caseType')->get();
 
+        $caseTypes = \App\Models\CaseType::all();
 
         return view('admin.cases.create', compact('caseTypes'));
     }

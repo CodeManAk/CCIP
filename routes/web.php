@@ -16,9 +16,10 @@ use App\Http\Controllers\Admin\CaseController;
 // // Route::get('/admin/dashboard', function () {
 // //     return view('admin.dashboard');
 // // });
-// Route::middleware(['admin.auth'])->group(function () {
-//     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-// });
+Route::middleware(['admin.auth'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])
+        ->name('admin.dashboard');
+});
 
 // logout admin route
 Route::get('/admin/logout', function () {
@@ -37,7 +38,7 @@ Route::get('/admin/login', [AdminLoginController::class, 'loginPage'])->name('lo
 Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
 
 // 
-Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+// Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 
 
 
@@ -47,9 +48,7 @@ Route::get('/admin/add', [AdminController::class, 'showAddAdminForm'])->name('ad
 // Handle Add Admin Form Submission
 Route::post('/admin/add', [AdminController::class, 'storeAdmin'])->name('admin.add.store');
 
-Route::get('/temp/index', function () {
-    return view('temp.index');
-});
+
 
 //case controller routes
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -66,5 +65,4 @@ Route::prefix('admin')->name('admin.')->group(function () {
 | GET       | /admin/cases/{id}/edit | edit    | admin.cases.edit    |
 | PUT/PATCH | /admin/cases/{id}      | update  | admin.cases.update  |
 | DELETE    | /admin/cases/{id}      | destroy | admin.cases.destroy |
-
 */
