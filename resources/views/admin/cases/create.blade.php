@@ -42,13 +42,14 @@
 
             <div class="mb-3">
                 <label for="year" class="form-label">Year</label>
-                <input type="number" name="year" id="year" class="form-control" value="{{ old('year') }}" required>
+                <input type="number" name="year" id="year" class="form-control" value="{{ old('year', date('Y')) }}"
+                    required>
             </div>
 
             <div class="mb-3">
                 <label for="filing_date" class="form-label">Filing Date</label>
-                <input type="date" name="filing_date" id="filing_date" class="form-control" value="{{ old('filing_date') }}"
-                    required>
+                <input type="date" name="filing_date" id="filing_date" class="form-control"
+                    value="{{ old('filing_date', date('Y-m-d')) }}" required>
             </div>
 
             <div class="mb-3">

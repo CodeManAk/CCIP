@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CaseController extends Controller
 {
@@ -39,14 +40,14 @@ class CaseController extends Controller
     {
         $request->validate([
             'api_token' => '',
-            'case_number' => 'required|unique:cases,case_number',
-            'title' => 'required|string',
-            'case_type_id' => 'required|exists:case_types,id',
-            'year' => 'required|integer',
-            'filing_date' => 'required|date',
-            'status' => 'required|in:pending,disposed',
-            'isPublic' => 'required|boolean',
-            'description' => 'nullable|string',
+            'case_number' => ['required',Rule::unique('cases', 'case_number')],
+            'title'       => 'required|string|max:255',
+            'case_type_id' => 'required|integer|exists:case_types,id',
+            'year'         => 'required|integer|max:' . date('Y'),
+            'filing_date'  => 'required|date|before_or_equal:today',
+            'status'       => 'required|in:pending,disposed',
+            'isPublic'     => 'required|boolean',
+            'description'  => 'nullable|string'
         ]);
         // $case = new Cases();
         Cases::create($request->except('_token'));

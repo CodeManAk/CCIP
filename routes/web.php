@@ -24,7 +24,6 @@ Route::middleware(['admin.auth'])->group(function () {
 // logout admin route
 Route::get('/admin/logout', function () {
     session()->forget('admin_token');
-
     return redirect()->route('loginPage')->with('success', 'Logged out successfully');
 })->name('admin.logout');
 
