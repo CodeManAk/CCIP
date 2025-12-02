@@ -27,7 +27,7 @@ class CaseTypeController extends Controller
 
         CaseType::create($request->all());
 
-        return redirect()->route('admin.caseTypes.index')->with('success', 'Case Type created successfully.');
+        return redirect()->route('admin.case-types.index')->with('success', 'Case Type created successfully.');
     }
 
     public function edit($id)
@@ -46,12 +46,12 @@ class CaseTypeController extends Controller
 
         $caseType->update($request->all());
 
-        return redirect()->route('admin.caseTypes.index')->with('success', 'Case Type updated successfully.');
+        return redirect()->route('admin.case-types.index')->with('success', 'Case Type updated successfully.');
     }
 
     public function destroy($id)
     {
         CaseType::destroy($id);
-        return redirect()->route('admin.caseTypes.index')->with('success', 'Case Type deleted successfully.');
+        return redirect()->route('admin.case-types.index')->with('success', 'Case Type deleted successfully.');
     }
 }
