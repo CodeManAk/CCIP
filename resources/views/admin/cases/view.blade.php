@@ -42,7 +42,7 @@
             </button>
             <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
                 {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
-                Add Hearing
+                Add Hearing & Notes
             </button>
             {{-- <a href="{{ route('admin.case.hearing.create', Crypt::encrypt($case->id)) }}"
                 class="btn btn-success btn-sm">
@@ -97,7 +97,7 @@
     white-space:pre-wrap;
 ">
 ━━━━━━━━━━━━━━━━━━ HEARING RECORD ━━━━━━━━━━━━━━━━━━
-📌 Hearing No. : {{ $loop->iteration }}
+📌 Hearing No. : {{ $hearings->count() - $loop->index }}
 📅 Date        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
 🕒 Time        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
 ⚖ Status      : {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}
@@ -296,7 +296,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalToggleLabel">Modal 1</h5>
+        <h5 class="modal-title" id="exampleModalToggleLabel">Add Notes</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -312,7 +312,7 @@
                         </form>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal" data-bs-dismiss="modal">Open second modal</button>
+        <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal" data-bs-dismiss="modal">Add New Hearing</button>
       </div>
     </div>
   </div>
@@ -321,7 +321,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalToggleLabel2">Modal 2</h5>
+        <h5 class="modal-title" id="exampleModalToggleLabel2">Add New Hearing</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -339,21 +339,18 @@
                                 <textarea class="form-control" name="notes" rows="3"></textarea>
                             </div>
 
-                            <div class="form-check form-switch mb-3">
-                                <input class="form-check-input" type="checkbox" id="is_next" name="is_next" value="1">
-                                <label class="form-check-label" for="is_next">Mark as Next Hearing</label>
-                            </div>
+                            
 
                             <button class="btn btn-success">Add New Hearing</button>
                         </form>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal" data-bs-dismiss="modal">Back to first</button>
+        <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal" data-bs-dismiss="modal">Add Notes </button>
       </div>
     </div>
   </div>
 </div>
-<a class="btn btn-primary" data-bs-toggle="modal" href="#exampleModalToggle" role="button">Open first modal</a>
+
 
 
 

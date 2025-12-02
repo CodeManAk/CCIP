@@ -85,7 +85,6 @@ class HearingController extends Controller
 
         $request->validate([
             'hearing_date' => 'required|date',
-            'is_next' => 'required|boolean',
             'notes' => 'nullable|string',
         ]);
 
@@ -110,7 +109,7 @@ class HearingController extends Controller
         Hearing::create([
             'case_id' => $caseId,
             'hearing_date' => $request->hearing_date,
-            'is_next' => $request->is_next,
+            'is_next' => 1,
             'notes' => null, // new hearing notes empty
         ]);
 
