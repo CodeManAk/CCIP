@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('hearings', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('case_id');
+            $table->boolean('is_next')->default(false);
             $table->date('hearing_date');
             $table->text('notes')->nullable();
             $table->timestamps();

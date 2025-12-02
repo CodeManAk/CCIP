@@ -9,6 +9,9 @@
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
+        @if(session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
 
         <table class="table table-bordered">
             <tr>
@@ -170,36 +173,50 @@
 
         <!-- Vertically centered scrollable modal for add hearing-->
         <div class="modal fade" id="addHearingModal2" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
 
-                    <div class="modal-header">
-                        <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <div class="modal-body">
-                        <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label for="hearing_date" class="form-label">Hearing Date</label>
-                                <input type="date" class="form-control" name="hearing_date"
-                                    value="{{ old('filing_date', date('Y-m-d')) }}" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="notes" class="form-label">Notes</label>
-                                <textarea class="form-control" name="notes" rows="3"></textarea>
-                            </div>
-
-                            <button class="btn btn-primary mt-2">Add Hearing</button>
-                        </form>
-                    </div>
-
-                </div>
+            <div class="modal-header">
+                <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
+
+            <div class="modal-body">
+                <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
+                    @csrf
+
+                    <!-- Hearing Date -->
+                    <div class="mb-3">
+                        <label for="hearing_date" class="form-label">Hearing Date</label>
+                        <input 
+                            type="datetime-local" 
+                            class="form-control" 
+                            name="hearing_date" 
+                            value="{{ old('hearing_date', date('Y-m-d\TH:i')) }}" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <!-- Switch for Next Hearing -->
+                    <div class="mb-3 form-check form-switch">
+                        <input class="form-check-input " type="checkbox" id="is_next" name="is_next" value="1">
+                        <label class="form-check-label " for="is_next">Mark as Next Hearing</label>
+                    </div>
+
+                    <button class="btn btn-primary mt-2 ">Add Hearing</button>
+                </form>
+            </div>
+
         </div>
+    </div>
+</div>
+
 
 
 
