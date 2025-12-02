@@ -15,7 +15,7 @@ class CasePartyController extends Controller
         $cases = Cases::find($caseId);
         
 
-        return view('admin.party.addParty', compact('cases'));
+        return view('admin.cases.addParty', compact('cases'));
     }
     public function store(Request $request , $id){
         // Validate the incoming request data

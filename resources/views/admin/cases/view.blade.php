@@ -6,6 +6,9 @@
 
         <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary mb-5">Back</a>
         <h3>Case Details</h3>
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
 
         <table class="table table-bordered">
             <tr>
@@ -163,7 +166,8 @@
 
                             <div class="mb-3">
                                 <label for="hearing_date" class="form-label">Hearing Date</label>
-                                <input type="date" class="form-control" name="hearing_date" value="{{ old('filing_date', date('Y-m-d')) }}" required>
+                                <input type="date" class="form-control" name="hearing_date"
+                                    value="{{ old('filing_date', date('Y-m-d')) }}" required>
                             </div>
 
                             <div class="mb-3">

@@ -24,7 +24,8 @@ class HearingController extends Controller
             'notes' => $request->notes,
         ]);
 
-        return redirect()->route('admin.case.view',  Crypt::encrypt($caseId))->with('success', 'Party added successfully.');
+        return redirect()->route('admin.case.view',  Crypt::encrypt($caseId))->with('success', 'Hearing added successfully.');
+        // 
             
             
     }

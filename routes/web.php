@@ -53,7 +53,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
 
     // Hearings for a case
-    Route::get('case/{id}/hearing/create', [HearingController::class, 'store'])->name('hearing.create');
+    Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
 
     // Judgments for a case
     Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
