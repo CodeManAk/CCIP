@@ -144,7 +144,7 @@
                                         <tr>
                                             <td>{{ $case->case_number }}</td>
                                             <td>{{ $case->title }}</td>
-                                            <td>{{ $case->caseType->name ?? 'N/A' }}</td>
+                                            <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
                                             <td>
                                                 @if($case->status === 'Pending')
                                                     <span class="badge bg-warning">Pending</span>

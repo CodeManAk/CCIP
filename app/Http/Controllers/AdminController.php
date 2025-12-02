@@ -5,26 +5,24 @@ namespace App\Http\Controllers;
 use App\Models\Admin;
 use App\Models\Cases;
 use App\Models\Judgment;
-use App\Models\User; // if you want total users
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
     /**
-     * Show admin dashboard with dynamic data
+     * Display the Admin Dashboard with statistics and recent cases
      */
     public function dashboard()
     {
         $totalCases = Cases::count();
-
         $pendingCases = Cases::where('status', 'Pending')->count();
-
         $totalJudgments = Judgment::count();
-
         $totalUsers = User::count();
 
-        $recentCases = Cases::latest()->take(10)->get();
+        // Load latest 10 cases with relationship (optimized)
+        $recentCases = Cases::with('caseType')->latest()->take(10)->get();
 
         return view('admin.dashboard', compact(
             'totalCases',
@@ -36,7 +34,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Show Add Admin form
+     * Show the Add Admin Form
      */
     public function showAddAdminForm()
     {
@@ -44,7 +42,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Store new admin
+     * Store New Admin User
      */
     public function storeAdmin(Request $request)
     {
@@ -58,6 +56,8 @@ class AdminController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('admin.dashboard')->with('success', 'Admin created successfully!');
+        return redirect()
+            ->route('admin.dashboard')
+            ->with('success', 'Admin created successfully!');
     }
 }

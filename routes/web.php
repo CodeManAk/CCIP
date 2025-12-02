@@ -61,3 +61,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Case Types
     Route::resource('case-types', CaseTypeController::class);
 });
+
+
+Route::resource('case-types', CaseTypeController::class);
