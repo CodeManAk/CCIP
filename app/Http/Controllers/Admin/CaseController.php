@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
+use App\Models\Hearing;
 use App\Models\Party;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -27,13 +28,16 @@ class CaseController extends Controller
         $petitioner = Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get();
         $respondent = Party::where('case_id', $caseId)->where('party_type', 'respondent')->get();
 
+        $hearings = Hearing::where('case_id', $caseId)->orderBy('hearing_date', 'desc')->get();
+
+
         // Merge data in one combined array
         $parties = [
             'petitioner' => $petitioner,
             'respondent' => $respondent,
         ];
 
-        return view('admin.cases.view', compact('case', 'parties'));
+        return view('admin.cases.view', compact('case', 'hearings','parties' ));
 
     }
 

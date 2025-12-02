@@ -81,6 +81,24 @@
 
                     </table>
 
+                    <h4 class="mt-4">Hearing Details</h4>
+
+                    @forelse ($hearings as $hearing)
+                                        <pre
+                                            style="background: #f8f9fa; padding:15px; border-radius:8px; border:1px solid #ddd; font-size:14px;">
+                        ━━━━━━━━━━━━━━━━━━ HEARING RECORD ━━━━━━━━━━━━━━━━━━
+                        📅 Date        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
+                        🕒 Time        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
+                        ⚖ Title       : Hearing #{{ $loop->iteration }}
+                        📝 Notes       : 
+                        {{ $hearing->notes ?: 'No additional notes' }}
+                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                            </pre>
+                    @empty
+                        <p>No hearings available.</p>
+                    @endforelse
+
+
                 </div>
             </div>
 
