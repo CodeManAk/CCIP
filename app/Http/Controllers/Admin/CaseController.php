@@ -28,7 +28,7 @@ class CaseController extends Controller
         $petitioner = Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get();
         $respondent = Party::where('case_id', $caseId)->where('party_type', 'respondent')->get();
 
-        $hearings = Hearing::where('case_id', $caseId)->orderBy('hearing_date', 'desc')->get();
+        $hearings = Hearing::where('case_id', $caseId)->orderBy('id', 'desc')->get();
 
 
         // Merge data in one combined array
