@@ -40,7 +40,7 @@
                 {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
                 Add Party
             </button>
-            <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#addHearingModal2">
+            <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#newHearingModal">
                 {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
                 Add Hearing
             </button>
@@ -87,19 +87,29 @@
                     <h4 class="mt-4">Hearing Details</h4>
 
                     @forelse ($hearings as $hearing)
-                                        <pre
-                                            style="background: #f8f9fa; padding:15px; border-radius:8px; border:1px solid #ddd; font-size:14px;">
-                        ━━━━━━━━━━━━━━━━━━ HEARING RECORD ━━━━━━━━━━━━━━━━━━
-                        📅 Date        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
-                        🕒 Time        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
-                        ⚖ Title       : Hearing #{{ $loop->iteration }}
-                        📝 Notes       : 
-                        {{ $hearing->notes ?: 'No additional notes' }}
-                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-                            </pre>
-                    @empty
-                        <p>No hearings available.</p>
-                    @endforelse
+<pre style="
+    background: #ffffff;
+    padding:18px;
+    border-radius:10px;
+    border:1px solid #cfcfcf;
+    font-size:15px;
+    line-height:1.6;
+    white-space:pre-wrap;
+">
+━━━━━━━━━━━━━━━━━━ HEARING RECORD ━━━━━━━━━━━━━━━━━━
+📌 Hearing No. : {{ $loop->iteration }}
+📅 Date        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
+🕒 Time        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
+⚖ Status      : {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}
+
+📝 Notes :
+{{ $hearing->notes ?: 'No notes available.' }}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</pre>
+@empty
+<p class="text-muted">No hearings available.</p>
+@endforelse
+
 
 
                 </div>
@@ -172,50 +182,107 @@
         </div>
 
         <!-- Vertically centered scrollable modal for add hearing-->
-        <div class="modal fade" id="addHearingModal2" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        {{-- <div class="modal fade" id="addHearingModal2" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
 
-            <div class="modal-header">
-                <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
+                            @csrf
+
+                            <!-- Hearing Date -->
+                            <div class="mb-3">
+                                <label for="hearing_date" class="form-label">Hearing Date</label>
+                                <input type="datetime-local" class="form-control" name="hearing_date"
+                                    value="{{ old('hearing_date', date('Y-m-d\TH:i')) }}" required>
+                            </div>
+
+                            <!-- Notes -->
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" name="notes" rows="3"></textarea>
+                            </div>
+
+                            <!-- Switch for Next Hearing -->
+                            <div class="mb-3 form-check form-switch">
+                                <input class="form-check-input " type="checkbox" id="is_next" name="is_next" value="1">
+                                <label class="form-check-label " for="is_next">Mark as Next Hearing</label>
+                            </div>
+
+                            <button class="btn btn-primary mt-2 ">Add Hearing</button>
+                        </form>
+                    </div>
+
+                </div>
             </div>
+        </div> --}}
+        <div class="modal fade" id="oldHearingModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
 
-            <div class="modal-body">
-                <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
-                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Hearing Note (Previous Hearing)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>  
 
-                    <!-- Hearing Date -->
-                    <div class="mb-3">
-                        <label for="hearing_date" class="form-label">Hearing Date</label>
-                        <input 
-                            type="datetime-local" 
-                            class="form-control" 
-                            name="hearing_date" 
-                            value="{{ old('hearing_date', date('Y-m-d\TH:i')) }}" 
-                            required
-                        >
+                    <div class="modal-body">
+                        <form action="{{ route('admin.hearing.old', Crypt::encrypt($case->id)) }}" method="POST">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label class="form-label">Notes</label>
+                                <textarea class="form-control" name="notes" rows="4" required></textarea>
+                            </div>
+
+                            <button class="btn btn-primary">Update Old Hearing</button>
+                        </form>
                     </div>
 
-                    <!-- Notes -->
-                    <div class="mb-3">
-                        <label for="notes" class="form-label">Notes</label>
-                        <textarea class="form-control" name="notes" rows="3"></textarea>
-                    </div>
-
-                    <!-- Switch for Next Hearing -->
-                    <div class="mb-3 form-check form-switch">
-                        <input class="form-check-input " type="checkbox" id="is_next" name="is_next" value="1">
-                        <label class="form-check-label " for="is_next">Mark as Next Hearing</label>
-                    </div>
-
-                    <button class="btn btn-primary mt-2 ">Add Hearing</button>
-                </form>
+                </div>
             </div>
-
         </div>
-    </div>
-</div>
+        <div class="modal fade" id="newHearingModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add New Hearing for <b>{{ $case->title }}</b></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form action="{{ route('admin.hearing.new', Crypt::encrypt($case->id)) }}" method="POST">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label class="form-label">Hearing Date</label>
+                                <input type="datetime-local" name="hearing_date" class="form-control"
+                                    value="{{ date('Y-m-d\TH:i') }}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Notes (Required only if old hearing exists)</label>
+                                <textarea class="form-control" name="notes" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="is_next" name="is_next" value="1">
+                                <label class="form-check-label" for="is_next">Mark as Next Hearing</label>
+                            </div>
+
+                            <button class="btn btn-success">Add New Hearing</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
 
 
 

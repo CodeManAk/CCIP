@@ -1,12 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\CaseController;
+use App\Http\Controllers\Admin\CaseTypeController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\CasePartyController;
 use App\Http\Controllers\HearingController;
 use App\Http\Controllers\JudgementController;
-use App\Http\Controllers\Admin\CaseController;
-use App\Http\Controllers\Admin\CaseTypeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,6 +37,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Logout
     Route::get('logout', function () {
         session()->forget('admin_token');
+
         return redirect()->route('loginPage')->with('success', 'Logged out successfully');
     })->name('logout');
 
@@ -53,7 +54,12 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
 
     // Hearings for a case
-    Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
+    // Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
+    Route::post('/hearing/old/{id}', [HearingController::class, 'storeOld'])
+        ->name('hearing.old');
+
+    Route::post('/hearing/new/{id}', [HearingController::class, 'storeNew'])
+        ->name('hearing.new');
 
     // Judgments for a case
     Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
@@ -61,7 +67,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Case Types
     Route::resource('case-types', CaseTypeController::class);
 });
-
 
 Route::resource('case-types', CaseTypeController::class);
 Route::get('/admin/party', [CasePartyController::class, 'index'])->name('admin.party.index');
