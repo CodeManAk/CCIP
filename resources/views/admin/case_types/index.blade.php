@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
+<a href="{{ url('admin/dashboard') }}" class="btn btn-secondary mb-5">Back</a>
 <h1>Case Types</h1>
 
 @if(session('success'))
