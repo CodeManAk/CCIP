@@ -23,4 +23,9 @@ class Cases extends Model
     {
         return $this->belongsTo(CaseType::class, 'case_type_id');
     }
+
+    public function hearings()
+    {
+        return $this->hasMany(Hearing::class);
+    }
 }

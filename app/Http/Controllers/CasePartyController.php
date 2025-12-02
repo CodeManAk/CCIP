@@ -11,7 +11,8 @@ class CasePartyController extends Controller
 {
     public function create($id){
         // dd($id);
-        $cases = Cases::find($id);
+        $caseId = Crypt::decrypt($id);
+        $cases = Cases::find($caseId);
         
 
         return view('admin.party.addParty', compact('cases'));

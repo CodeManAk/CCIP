@@ -29,19 +29,36 @@
                 <td>{{ $case->created_at }}</td>
             </tr>
         </table>
+        <div class="mb-3">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+                {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
+                Add Party
+            </button>
+            <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#addHearingModal2">
+                {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
+                Add Hearing
+            </button>
+            {{-- <a href="{{ route('admin.case.hearing.create', Crypt::encrypt($case->id)) }}"
+                class="btn btn-success btn-sm">
+                Add Hearing
+            </a> --}}
 
+            <a href="{{ route('admin.case.judgement.create', Crypt::encrypt($case->id)) }}" class="btn btn-warning ">
+                Add Judgement
+            </a>
+        </div>
         <div class="container p-5">
             <div class="row justify-content-center align-items-center">
                 <div class="col-md-8">
-                    <h2>Case Title : {{ $case->title }}</h2>
+                    <h2>Case {{ strtoupper($case->title) }} : Parties</h2>
 
                     <table class="table table-bordered">
 
                         {{-- Loop through main array --}}
                         @foreach ($parties as $type => $items)
 
-                            <tr>
-                                <th colspan="2" class="bg-dark text-white text-center">
+                            <tr class="">
+                                <th colspan="2" class="bg-dark text-white text-center pt-3 justify-text-center">
                                     {{ strtoupper($type) }}
                                 </th>
                             </tr>
@@ -61,25 +78,108 @@
 
                     </table>
 
-                    <a href="{{ route('admin.party.create', $case->id) }}" class="btn btn-primary">Add Party</a>
                 </div>
             </div>
 
 
         </div>
+        <!-- Vertically centered scrollable modal for add party-->
 
 
-        <div class="mb-3">
+        <div class="modal fade " id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Add New Party for :<b>{{ $case->title }}</b></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col">
 
 
-            <a href="{{ route('admin.case.hearing.create', $case->id) }}" class="btn btn-success btn-sm">
-                Add Hearing
-            </a>
 
-            <a href="{{ route('admin.case.judgement.create', $case->id) }}" class="btn btn-warning btn-sm">
-                Add Judgement
-            </a>
+
+                                @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                <form method="POST" action="{{ route('admin.party.store', $case->id) }}">
+                                    @csrf
+
+                                    <div class="mb-3">
+                                        <label for="pName" class="form-label">Party Name</label>
+                                        <input type="pName" class="form-control" id="pName" name="pName" required
+                                            value="{{ old('pName') }}">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="partyType" class="form-label">Party Type</label>
+                                        <select name="partyType" id="partyType" class="form-control" required>
+                                            <option value="" disabled>-- Select Party Type --</option>
+
+                                            <option value="petitioner">Petitioner</option>
+                                            <option value="respondent">Respondent</option>
+
+                                            </option>
+
+                                        </select>
+                                    </div>
+
+
+
+                                    <button type="submit" class="btn btn-primary mt-3">Create Party</button>
+                                    <a href="{{ route('admin.case.view', Crypt::encrypt($case->id)) }}"
+                                        class="btn btn-secondary mt-3">Cancel</a>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
+
+        <!-- Vertically centered scrollable modal for add hearing-->
+        <div class="modal fade" id="addHearingModal2" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
+                            @csrf
+
+                            <div class="mb-3">
+                                <label for="hearing_date" class="form-label">Hearing Date</label>
+                                <input type="date" class="form-control" name="hearing_date" value="{{ old('filing_date', date('Y-m-d')) }}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" name="notes" rows="3"></textarea>
+                            </div>
+
+                            <button class="btn btn-primary mt-2">Add Hearing</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
 
 
     @endsection
