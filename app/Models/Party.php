@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Party extends Model
 {
     //
+    protected $fillable = ['case_id', 'party_name', 'party_type'];
 }

@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
+use App\Http\Controllers\CasePartyController;
+use App\Http\Controllers\HearingController;
+use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CaseController;
 
@@ -70,8 +73,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 //view case details route
 Route::get('/admin/case/view/{id}', [CaseController::class, 'viewCase'])->name('admin.case.view');
 // Party creation for a case
-Route::get('/admin/case/{id}/party/create', [CasePartyController::class, 'create'])->name('admin.case.party.create');
-// Hearing creation for a case
+Route::get('/admin/case/{id}/party/create', [CasePartyController::class, 'create'])->name('admin.party.create');
+Route::post('/admin/case/{id}/party/store', [CasePartyController::class, 'store'])->name('admin.party.store');
+// // Hearing creation for a case
 Route::get('/admin/case/{id}/hearing/create', [HearingController::class, 'create'])->name('admin.case.hearing.create');
-// Judgement creation for a case
+// // Judgement creation for a case
 Route::get('/admin/case/{id}/judgement/create', [JudgementController::class, 'create'])->name('admin.case.judgement.create');

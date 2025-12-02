@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
 class CaseController extends Controller
@@ -14,7 +16,8 @@ class CaseController extends Controller
      */
     public function viewCase($id)
     {
-        $case = Cases::findOrFail($id);
+
+        $case = Cases::findOrFail(Crypt::decrypt($id));
 
         return view('admin.cases.view', compact('case'));
     }

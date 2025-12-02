@@ -4,6 +4,7 @@
 
 @section('content')
 
+<a href="{{ url()->previous() }}" class="btn btn-secondary mb-5">Back</a>
 <h3>Case Details</h3>
 
 <table class="table table-bordered">
@@ -29,7 +30,7 @@
     </tr>
 </table>
 <div class="mb-3">
-    <a href="{{ route('admin.case.party.create', $case->id) }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('admin.party.create', $case->id) }}" class="btn btn-primary btn-sm">
         Add Party
     </a>
 
@@ -42,7 +43,6 @@
     </a>
 </div>
 
-<a href="{{ url()->previous() }}" class="btn btn-secondary">Back</a>
 
 @endsection
 
