@@ -64,3 +64,5 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
 
 Route::resource('case-types', CaseTypeController::class);
+Route::get('/admin/party', [CasePartyController::class, 'index'])->name('admin.party.index');
+Route::get('/admin/party/{id}', [CasePartyController::class, 'show'])->name('admin.party.show');

@@ -40,4 +40,19 @@ class CasePartyController extends Controller
         return redirect()->route('admin.case.view',  Crypt::encrypt($id))->with('success', 'Party added successfully.');
 
     }
+
+    public function index()
+{
+    $parties = Party::with('case')->get(); // Load related case info if needed
+
+    return view('admin.cases.parties.index', compact('parties'));
+}
+
+public function show($id)
+{
+    $party = Party::with('case')->findOrFail($id);
+
+    return view('admin.cases.parties.show', compact('party'));
+}
+
 }
