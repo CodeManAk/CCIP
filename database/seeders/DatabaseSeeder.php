@@ -11,12 +11,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Run AdminSeeder
-        $this->call(AdminSeeder::class);
-
-        // You can run other seeders here
-        $this->call(CaseTypeSeeder::class);
-
+        $this->call([
+            AdminSeeder::class,
+            CaseTypeSeeder::class,
+            CasesTableSeeder::class,
+            PartiesTableSeeder::class,
+            HearingsTableSeeder::class,
+        ]);
 
     }
 }
