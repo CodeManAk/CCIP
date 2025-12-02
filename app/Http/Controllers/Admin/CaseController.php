@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
+use App\Models\Party;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
 class CaseController extends Controller
@@ -17,9 +17,24 @@ class CaseController extends Controller
     public function viewCase($id)
     {
 
-        $case = Cases::findOrFail(Crypt::decrypt($id));
+        
 
-        return view('admin.cases.view', compact('case'));
+        $caseId = Crypt::decrypt($id);
+
+        $case = Cases::findOrFail($caseId);
+
+        // Get petitioner and respondent separately
+        $petitioner = Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get();
+        $respondent = Party::where('case_id', $caseId)->where('party_type', 'respondent')->get();
+
+        // Merge data in one combined array
+        $parties = [
+            'petitioner' => $petitioner,
+            'respondent' => $respondent,
+        ];
+
+        return view('admin.cases.view', compact('case', 'parties'));
+
     }
 
     public function index()

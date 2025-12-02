@@ -43,7 +43,7 @@
 
 
                             <button type="submit" class="btn btn-primary">Create Party</button>
-                            <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                            <a href="{{ route('admin.case.view', Crypt::encrypt($cases->id)) }}" class="btn btn-secondary">Cancel</a>
                         </form>
                     </div>
                 </div>
