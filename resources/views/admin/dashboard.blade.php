@@ -57,7 +57,7 @@
                 <a href="{{ route('admin.case-types.index') }}"><i class="bi bi-journal-text me-2"></i> Case Types</a>
                 <a href="#"><i class="bi bi-calendar-event me-2"></i> Hearings</a>
                 <a href="#"><i class="bi bi-file-earmark-text me-2"></i> Judgments</a>
-                <a href="#"><i class="bi bi-people me-2"></i> Parties</a>
+                <a href="{{ route('admin.party.index') }}"><i class="bi bi-people me-2"></i> Parties</a>
 
                 <a href="{{ route('admin.add.form') }}" class="btn btn-success mt-5"><i class="bi bi-person-plus me-1"></i> Add New Admin</a>
                 <a href="{{ route('admin.logout') }}" class="btn btn-danger mt-3" onclick="return confirm('Are you sure you want to logout?');">

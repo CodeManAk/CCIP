@@ -71,7 +71,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
 Route::resource('case-types', CaseTypeController::class);
 Route::get('/admin/party', [CasePartyController::class, 'index'])->name('admin.party.index');
-Route::get('/admin/party/{id}', [CasePartyController::class, 'show'])->name('admin.party.show');
+Route::get('/admin/cases/party/{id}', [CasePartyController::class, 'show'])->name('admin.party.show');
 
 Route::post('/admin/hearing/{caseId}/store', [HearingController::class, 'store'])
     ->name('admin.hearing.store');
