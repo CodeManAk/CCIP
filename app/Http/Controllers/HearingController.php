@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Crypt;
 
 class HearingController extends Controller
 {
-    //
-
     public function store(Request $request, $caseId)
     {
         $caseId = Crypt::decrypt($caseId);
@@ -20,27 +18,25 @@ class HearingController extends Controller
             'is_next' => 'nullable|boolean',
         ]);
 
-        // FIND existing next hearing (if any)
-        $previousNext = Hearing::where('case_id', $caseId)
+        $currentNext = Hearing::where('case_id', $caseId)
             ->where('is_next', true)
             ->first();
 
-        // IF previous next hearing exists AND new one is marked as next
-        if ($previousNext && $request->is_next) {
+        if ($request->is_next) {
 
-            // Notes are required for updating old hearing
-            if (! $request->notes || trim($request->notes) == '') {
-                return back()->with('error', 'Please add notes before updating next hearing.');
+            if (!empty($request->notes)) {
+                return back()->with('error', 'Next scheduled hearing cannot contain notes.');
             }
 
-            // Update previous next hearing → turn off next
-            $previousNext->update([
-                'is_next' => false,
-                'notes' => $previousNext->notes ?? 'Updated: '.$request->notes, // optional
-            ]);
+            if ($currentNext && empty($currentNext->notes)) {
+                return back()->with('error', 'Please add notes for the current hearing before scheduling a new one.');
+            }
+
+            if ($currentNext) {
+                $currentNext->update(['is_next' => false]);
+            }
         }
 
-        // CREATE new hearing
         Hearing::create([
             'case_id' => $caseId,
             'is_next' => $request->is_next ? 1 : 0,
@@ -48,8 +44,8 @@ class HearingController extends Controller
             'notes' => $request->notes,
         ]);
 
-        return redirect()->route('admin.case.view', Crypt::encrypt($caseId))->with('success', 'Hearing added successfully.');
-        //
-
+        return redirect()
+            ->route('admin.case.view', Crypt::encrypt($caseId))
+            ->with('success', 'Hearing saved successfully.');
     }
 }

@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\CasePartyController;
 use App\Http\Controllers\HearingController;
+
 use App\Http\Controllers\JudgementController;
 use App\Http\Controllers\Admin\CaseController;
 use App\Http\Controllers\Admin\CaseTypeController;
@@ -66,3 +67,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 Route::resource('case-types', CaseTypeController::class);
 Route::get('/admin/party', [CasePartyController::class, 'index'])->name('admin.party.index');
 Route::get('/admin/party/{id}', [CasePartyController::class, 'show'])->name('admin.party.show');
+
+Route::post('/admin/hearing/{caseId}/store', [HearingController::class, 'store'])
+    ->name('admin.hearing.store');
