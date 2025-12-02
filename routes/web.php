@@ -7,6 +7,7 @@ use App\Http\Controllers\HearingController;
 use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CaseController;
+use App\Http\Controllers\Admin\CaseTypeController;
 
 // //Admin login Routes
 // Route::get('/admin/login', [AdminLoginController::class, 'loginPage']);
@@ -79,3 +80,7 @@ Route::post('/admin/case/{id}/party/store', [CasePartyController::class, 'store'
 Route::get('/admin/case/{id}/hearing/create', [HearingController::class, 'create'])->name('admin.case.hearing.create');
 // // Judgement creation for a case
 Route::get('/admin/case/{id}/judgement/create', [JudgementController::class, 'create'])->name('admin.case.judgement.create');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('caseTypes', App\Http\Controllers\Admin\CaseTypeController::class);
+});
