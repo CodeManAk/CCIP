@@ -52,9 +52,19 @@ admin panel improvements:
 7. add juggement in cases
 8. list out all hearings in hearings page
 9. list out all judgements in judgements page
+10. add new court
+11. add new judge
+12. assign judges to courts
+
 
 client panel:
 1. client login and registration
 2. client dashboard
 3. client can view all cases
 4. client can view hearings and judgements of cases
+
+
+
+
+div hide unhide 
+datatable

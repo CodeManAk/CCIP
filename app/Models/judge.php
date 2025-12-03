@@ -14,6 +14,6 @@ class judge extends Model
 
     public function courts()
     {
-        return $this->belongsToMany(Court::class);
+        return $this->belongsTo(Court::class, 'court_id', 'id');
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class court extends Model
 {
-    protected $fillable = ['name', 'type', 'location'];
+    protected $fillable = ['id','name', 'type', 'location'];
     
 
     public function court()

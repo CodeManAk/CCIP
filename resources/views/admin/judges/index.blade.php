@@ -28,7 +28,10 @@
             <td>{{ $judge->id }}</td>
             <td>{{ $judge->name }}</td>
             <td>{{ $judge->designation ?? '-' }}</td>
-            <td>{{ $judge->court->name ?? '-' }}</td>
+            
+            {{-- {{ dd($judge->court_id) }} --}}
+            <td>{{ $judge->courts->name ?? '-' }}</td>
+           
             <td>
                 <a href="{{ route('admin.judges.edit', $judge->id) }}" class="btn btn-warning btn-sm">Edit</a>
 

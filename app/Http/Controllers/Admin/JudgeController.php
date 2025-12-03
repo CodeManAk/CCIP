@@ -11,7 +11,9 @@ class JudgeController extends Controller
     public function index()
     {
         $judges = Judge::with('courts')->paginate(10);
-        return view('admin.judges.index', compact('judges'));
+        $courts = Court::all();
+        
+        return view('admin.judges.index', compact('judges','courts'));
     }
 
     public function create()
