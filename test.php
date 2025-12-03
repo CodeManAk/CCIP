@@ -21,5 +21,40 @@ Day-2 (CCIP)
 -add and show case-type 
 
 
+Day-3 (CCIP)
+-add judges table and model
+-add courts table and model
+-add view to show judges and courts
+-add seeder to assign judges to courts
+-show all judges with their courts
+-show all courts with their judges
+-edit judge and court details
+-delete judge and court
+-add pagination in all reqiered pages
+
+
 
 perfectly running with court and judges
+
+
+
+
+
+pending tasks:
+
+admin panel improvements:
+1. design improvement
+2. add search functionality in all tables
+3. add filtering functionality in all tables
+4. add pagination where necessary
+5. add court in cases
+6. assign judges to cases
+7. add juggement in cases
+8. list out all hearings in hearings page
+9. list out all judgements in judgements page
+
+client panel:
+1. client login and registration
+2. client dashboard
+3. client can view all cases
+4. client can view hearings and judgements of cases
