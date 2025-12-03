@@ -31,7 +31,8 @@ Day-3 (CCIP)
 -edit judge and court details
 -delete judge and court
 -add pagination in all reqiered pages
-
+-add new court
+-add new judge
 
 
 perfectly running with court and judges
@@ -52,9 +53,8 @@ admin panel improvements:
 7. add juggement in cases
 8. list out all hearings in hearings page
 9. list out all judgements in judgements page
-10. add new court
-11. add new judge
-12. assign judges to courts
+10. assign judges to courts
+
 
 
 client panel:
@@ -69,3 +69,6 @@ client panel:
 
 div hide unhide 
 datatable
+
+
+missing key encryprion
