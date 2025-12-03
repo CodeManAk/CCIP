@@ -22,7 +22,7 @@ class AdminController extends Controller
         $totalUsers = User::count();
 
         // Load latest 10 cases with relationship (optimized)
-        $recentCases = Cases::with('caseType')->latest()->take(10)->get();
+        $recentCases = Cases::where('status', 'Pending')->with('caseType')->take(10)->orderByDesc('filing_date')->get();
 
         return view('admin.dashboard', compact(
             'totalCases',

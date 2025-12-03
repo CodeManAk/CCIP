@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -45,29 +45,12 @@
 </head>
 
 <body>
-    <div class="container-fluid">
-        <div class="row">
+  
+             --}}
+             @extends('layouts.admin')
 
-            <!-- Sidebar -->
-            <div class="col-md-2 sidebar">
-                <h4 class="text-center mb-4">Admin Panel</h4>
-
-                <a href="{{ route('admin.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
-                <a href="{{ route('admin.cases.index') }}"><i class="bi bi-folder2-open me-2"></i> Manage Cases</a>
-                <a href="{{ route('admin.case-types.index') }}"><i class="bi bi-journal-text me-2"></i> Case Types</a>
-                <a href="#"><i class="bi bi-calendar-event me-2"></i> Hearings</a>
-                <a href="#"><i class="bi bi-file-earmark-text me-2"></i> Judgments</a>
-                <a href="{{ route('admin.party.index') }}"><i class="bi bi-people me-2"></i> Parties</a>
-
-                <a href="{{ route('admin.add.form') }}" class="btn btn-success mt-5"><i class="bi bi-person-plus me-1"></i> Add New Admin</a>
-                <a href="{{ route('admin.logout') }}" class="btn btn-danger mt-3" onclick="return confirm('Are you sure you want to logout?');">
-                    <i class="bi bi-box-arrow-right me-1"></i> Logout
-                </a>
-            </div>
-
-            <!-- Main Content -->
-            <div class="col-md-10 p-0">
-
+@section('content')
+           
                 <!-- Header -->
                 <div class="header">
                     <h3>Welcome, Admin</h3>
@@ -136,7 +119,7 @@
                                         <th>Title</th>
                                         <th>Type</th>
                                         <th>Status</th>
-                                        <th>Year</th>
+                                        <th>Date</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -146,13 +129,13 @@
                                             <td>{{ $case->title }}</td>
                                             <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
                                             <td>
-                                                @if($case->status === 'Pending')
+                                                @if($case->status === 'pending')
                                                     <span class="badge bg-warning">Pending</span>
                                                 @else
                                                     <span class="badge bg-success">Disposed</span>
                                                 @endif
                                             </td>
-                                            <td>{{ $case->year }}</td>
+                                            <td>{{ $case->filing_date }}</td>
                                         </tr>
                                     @empty
                                         <tr>
@@ -169,9 +152,6 @@
             </div>
         </div>
     </div>
-
+@endsection
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+   

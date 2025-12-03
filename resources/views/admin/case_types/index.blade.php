@@ -39,7 +39,10 @@
         @endforelse
     </tbody>
 </table>
+<div class="paginationDiv">
 
-{{ $caseTypes->links() }}
+    {{ $caseTypes->links('pagination::bootstrap-5') }}
+</div>
+
 
 @endsection

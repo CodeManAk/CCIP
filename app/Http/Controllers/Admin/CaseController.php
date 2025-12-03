@@ -43,7 +43,7 @@ class CaseController extends Controller
 
     public function index()
     {
-        $cases = Cases::with('caseType')->paginate(50);
+        $cases = Cases::with('caseType')->paginate(10);
 
         return view('admin.cases.index', compact('cases'));
     }

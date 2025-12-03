@@ -5,10 +5,11 @@ use App\Http\Controllers\Admin\CaseTypeController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\CasePartyController;
+use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\HearingController;
-
 use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\JudgeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,11 +68,19 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
     // Case Types
     Route::resource('case-types', CaseTypeController::class);
+    Route::get('/party', [CasePartyController::class, 'index'])->name('party.index');
+    Route::get('/cases/party/{id}', [CasePartyController::class, 'show'])->name('party.show');
+    
+    Route::post('/hearing/{caseId}/store', [HearingController::class, 'store'])
+        ->name('hearing.store');
+
+
+
+
+    // Courts CRUD
+    Route::resource('courts', CourtController::class);
+    // Judges CRUD
+    Route::resource('judges', JudgeController::class);
 });
 
-Route::resource('case-types', CaseTypeController::class);
-Route::get('/admin/party', [CasePartyController::class, 'index'])->name('admin.party.index');
-Route::get('/admin/cases/party/{id}', [CasePartyController::class, 'show'])->name('admin.party.show');
-
-Route::post('/admin/hearing/{caseId}/store', [HearingController::class, 'store'])
-    ->name('admin.hearing.store');
+// Route::resource('case-types', CaseTypeController::class);

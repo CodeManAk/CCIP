@@ -55,5 +55,8 @@
         </tbody>
     </table>
 
-    {{ $cases->links() }}
+    <div class="paginationDiv">
+
+    {{ $cases->links('pagination::bootstrap-5') }}
+</div>
 @endsection
