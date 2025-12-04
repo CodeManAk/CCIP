@@ -72,7 +72,13 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
 
     // Case Types
-    Route::resource('case-types', CaseTypeController::class);
+    // DataTables AJAX (custom)
+    Route::post('case-types/data', [CaseTypeController::class, 'data'])
+        ->name('case-types.data');
+
+    // Resource routes (index, create, store, edit, update, delete)
+    Route::resource('case-types', CaseTypeController::class)
+        ->except(['show']); // optional: remove show if unused
 
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');

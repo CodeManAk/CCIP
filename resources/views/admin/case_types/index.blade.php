@@ -1,48 +1,43 @@
 @extends('layouts.admin')
 
 @section('content')
-<a href="{{ url('admin/dashboard') }}" class="btn btn-secondary mb-5">Back</a>
-<h1>Case Types</h1>
+<div class="container mt-4">
 
-@if(session('success'))
-<div class="alert alert-success">{{ session('success') }}</div>
-@endif
+    <h2>Case Types</h2>
+    <a href="{{ route('admin.case-types.create') }}" class="btn btn-primary mb-3">Add Case Type</a>
 
-<a href="{{ route('admin.case-types.create') }}" class="btn btn-primary mb-3">Add Case Type</a>
+    <table id="caseTypeTable" class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Type Name</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+    </table>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Type Name</th>
-            <th>Created At</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse($caseTypes as $type)
-        <tr>
-            <td>{{ $type->id }}</td>
-            <td>{{ $type->type_name }}</td>
-            <td>{{ $type->created_at }}</td>
-            <td>
-                <a href="{{ route('admin.case-types.edit', $type->id) }}" class="btn btn-sm btn-warning">Edit</a>
-                
-                <form action="{{ route('admin.case-types.destroy', $type->id) }}" method="POST" style="display:inline-block">
-                    @csrf @method('DELETE')
-                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this Type?')">Delete</button>
-                </form>
-            </td>
-        </tr>
-        @empty
-        <tr><td colspan="4">No Case Types found.</td></tr>
-        @endforelse
-    </tbody>
-</table>
-<div class="paginationDiv">
-
-    {{ $caseTypes->links('pagination::bootstrap-5') }}
 </div>
+@endsection
 
-
+@section('scripts')
+<script>
+$(function () {
+    $('#caseTypeTable').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: "{{ route('admin.case-types.data') }}",
+            type: "POST",
+            data: { _token: "{{ csrf_token() }}" }
+        },
+        columns: [
+            { data: 'DT_RowIndex', orderable: false, searchable: false },
+            { data: 'type_name' , orderable: true, searchable: true },
+            { data: 'created_at' , orderable: true, searchable: false },
+            { data: 'actions', orderable: false, searchable: false }
+        ]
+    });
+});
+</script>
 @endsection
