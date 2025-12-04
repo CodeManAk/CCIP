@@ -81,9 +81,9 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('client.dashboard') ? 'active' : '' }}"
-                       href="{{ route('client.dashboard') }}">
-                        <i class="bi bi-speedometer2"></i> option2
+                    <a class="nav-link {{ request()->routeIs('client.cases.index') ? 'active' : '' }}"
+                    href="{{ route('client.cases.index') }}">
+                        <i class="bi bi-folder"></i> My Cases
                     </a>
                 </li>
 

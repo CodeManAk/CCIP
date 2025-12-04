@@ -102,15 +102,17 @@ Route::prefix('client')->name('client.')->group(function () {
     Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
     Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
 
-    // Registration Routes
     Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [ClientRegisterController::class, 'register'])->name('register.submit');
 
-
     // Auth Protected Routes
     Route::middleware('client.auth')->group(function () {
+
         Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
         Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
-        Route::get('/client/cases', [ClientCaseController::class, 'index'])->name('client.cases');
+
+        // FIXED route
+        Route::get('/cases', [App\Http\Controllers\Client\ClientCaseController::class, 'index'])
+            ->name('cases.index');
     });
 });

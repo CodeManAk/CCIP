@@ -58,8 +58,8 @@ admin panel improvements:
 
 
 client panel:
-1. client login and registration
-2. client dashboard
+1. client login and registration done
+2. client dashboard basic done
 3. client can view all cases
 4. client can view hearings and judgements of cases
 
