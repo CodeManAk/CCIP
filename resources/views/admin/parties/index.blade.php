@@ -33,7 +33,7 @@
                     { data: 'party_name', orderable: true, searchable: true },
                     { data: 'party_type', orderable: false, searchable: true },
                     { data: 'case_id', orderable: false, searchable: false },
-                    { data: 'case_title', orderable: false, searchable: false},
+                    { data: 'case_title', orderable: false, searchable: true},
                     { data: 'action', orderable: false, searchable: false },
                 ]
             });
