@@ -1,16 +1,22 @@
+@ -1,116 +1,118 @@
 <?php
 
 use App\Http\Controllers\Admin\CaseController;
 use App\Http\Controllers\Admin\CaseTypeController;
+use App\Http\Controllers\Admin\CourtController;
+use App\Http\Controllers\Admin\JudgeController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
+
 use App\Http\Controllers\CasePartyController;
-use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\HearingController;
 use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\JudgeController;
 
+use App\Http\Controllers\Client\ClientRegisterController;
+use App\Http\Controllers\Client\ClientLoginController;
+use App\Http\Controllers\Client\ClientDashboardController;
+use App\Http\Controllers\Client\ClientCaseController;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -51,8 +57,8 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('cases', CaseController::class);
     Route::get('case/view/{id}', [CaseController::class, 'viewCase'])->name('case.view');
 
-    // Parties for a case
-    Route::get('case/{id}/party/create', [CasePartyController::class, 'create'])->name('party.create');
+    // // store Parties for a case
+
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
 
     // Hearings for a case
@@ -67,15 +73,21 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
 
     // Case Types
-    Route::resource('case-types', CaseTypeController::class);
-    Route::get('/party', [CasePartyController::class, 'index'])->name('party.index');
-    Route::get('/cases/party/{id}', [CasePartyController::class, 'show'])->name('party.show');
-    
+    // DataTables AJAX (custom)
+    Route::post('case-types/data', [CaseTypeController::class, 'data'])
+        ->name('case-types.data');
+
+    // Resource routes (index, create, store, edit, update, delete)
+    Route::resource('case-types', CaseTypeController::class)
+        ->except(['show']); // optional: remove show if unused
+
+    // Party Management
+    Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
+    Route::get('/parties/data', [CasePartyController::class, 'data'])->name('parties.data');
+    Route::get('/parties/{id}', [CasePartyController::class, 'show'])->name('parties.show');
+
     Route::post('/hearing/{caseId}/store', [HearingController::class, 'store'])
         ->name('hearing.store');
-
-
-
 
     // Courts CRUD
     Route::resource('courts', CourtController::class);
@@ -84,3 +96,27 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 });
 
 // Route::resource('case-types', CaseTypeController::class);
+
+Route::prefix('client')->name('client.')->group(function () {
+
+    // Public Routes
+    Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
+    Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
+
+    // Registration Routes
+    Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [ClientRegisterController::class, 'register'])->name('register.submit');
+
+
+    // Auth Protected Routes
+    Route::middleware('client.auth')->group(function () {
+
+        Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
+        Route::get('/client/cases', [ClientCaseController::class, 'index'])->name('client.cases');
+
+        // FIXED route
+        Route::get('/cases', [App\Http\Controllers\Client\ClientCaseController::class, 'index'])
+            ->name('cases.index');
+    });
+});
