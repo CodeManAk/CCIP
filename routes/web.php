@@ -85,15 +85,9 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('courts', CourtController::class);
     // Judges CRUD
     Route::resource('judges', JudgeController::class);
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
 });
 
 // Route::resource('case-types', CaseTypeController::class);
-<<<<<<< Updated upstream
-=======
 
 Route::prefix('client')->name('client.')->group(function () {
 
@@ -113,4 +107,3 @@ Route::prefix('client')->name('client.')->group(function () {
         Route::get('/client/cases', [ClientCaseController::class, 'index'])->name('client.cases');
     });
 });
->>>>>>> Stashed changes
