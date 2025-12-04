@@ -11,6 +11,10 @@ use App\Http\Controllers\HearingController;
 use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Client\ClientRegisterController;
+use App\Http\Controllers\Client\ClientLoginController;
+use App\Http\Controllers\Client\ClientDashboardController;
+use App\Http\Controllers\ClientCaseController;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -77,9 +81,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('/hearing/{caseId}/store', [HearingController::class, 'store'])
         ->name('hearing.store');
 
-
-
-
     // Courts CRUD
     Route::resource('courts', CourtController::class);
     // Judges CRUD
@@ -91,3 +92,25 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 });
 
 // Route::resource('case-types', CaseTypeController::class);
+<<<<<<< Updated upstream
+=======
+
+Route::prefix('client')->name('client.')->group(function () {
+
+    // Public Routes
+    Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
+    Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
+
+    // Registration Routes
+    Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [ClientRegisterController::class, 'register'])->name('register.submit');
+
+
+    // Auth Protected Routes
+    Route::middleware('client.auth')->group(function () {
+        Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
+        Route::get('/client/cases', [ClientCaseController::class, 'index'])->name('client.cases');
+    });
+});
+>>>>>>> Stashed changes
