@@ -158,10 +158,10 @@
         <div class="header">
             <i style="font-size:24px; cursor:pointer;" class="bi bi-list" id="toggle"></i>
 
-            <div class="search-box">
+            {{-- <div class="search-box">
                 <i class="bi bi-search"></i>
                 <input type="text" class="form-control" placeholder="Search...">
-            </div>
+            </div> --}}
 
             <div class="d-flex align-items-center gap-2">
                 {{-- <img src="https://via.placeholder.com/40" class="rounded-circle"> --}}
