@@ -86,29 +86,44 @@
 
                     <h4 class="mt-4">Hearing Details</h4>
 
-                    @forelse ($hearings as $hearing)
-<pre style="
-    background: #ffffff;
-    padding:18px;
-    border-radius:10px;
-    border:1px solid #cfcfcf;
-    font-size:15px;
-    line-height:1.6;
-    white-space:pre-wrap;
-">
-━━━━━━━━━━━━━━━━━━ HEARING RECORD ━━━━━━━━━━━━━━━━━━
-📌 Hearing No. : {{ $hearings->count() - $loop->index }}
-📅 Date        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
-🕒 Time        : {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
-⚖ Status      : {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}
+                    {{-- Hearing Buttons --}}
+                    @if ($hearings->count())
+                        <div class="mb-3">
+                            @foreach ($hearings as $hearing)
+                                <button class="btn btn-outline-primary btn-sm hearing-btn" data-target="hearing-{{ $loop->index }}">
+                                    Hearing {{ $hearings->count() - $loop->index }}
+                                </button>
+                            @endforeach
+                        </div>
 
-📝 Notes :
-{{ $hearing->notes ?: 'No notes available.' }}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-</pre>
-@empty
-<p class="text-muted">No hearings available.</p>
-@endforelse
+                        {{-- Hearing Content Boxes --}}
+                        @foreach ($hearings as $hearing)
+                            <div id="hearing-{{ $loop->index }}" class="hearing-box {{ $loop->first ? '' : 'd-none' }}"
+                                style="background:#fff; padding:18px; border-radius:10px; border:1px solid #cfcfcf; font-size:15px; line-height:1.6;">
+                                <strong class="d-block mb-2" style="font-size:16px;">
+                                    ━━━ HEARING RECORD ━━━
+                                </strong>
+
+                                <p><strong>📌 Hearing No.:</strong> {{ $hearings->count() - $loop->index }}</p>
+                                <p><strong>📅 Date:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
+                                </p>
+                                <p><strong>🕒 Time:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
+                                </p>
+                                <p><strong>⚖ Status:</strong> {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}</p>
+
+                                <p class="mt-3"><strong>📝 Notes:</strong><br>
+                                    {{ $hearing->notes ?: 'No notes available.' }}
+                                </p>
+
+                                <strong class="d-block mt-2">
+                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━
+                                </strong>
+                            </div>
+                        @endforeach
+
+                    @else
+                        <p class="text-muted">No hearings available.</p>
+                    @endif
 
 
 
@@ -130,10 +145,6 @@
                     <div class="modal-body">
                         <div class="row justify-content-center align-items-center">
                             <div class="col">
-
-
-
-
                                 @if ($errors->any())
                                     <div class="alert alert-danger">
                                         <ul>
@@ -180,58 +191,14 @@
                 </div>
             </div>
         </div>
-
-        <!-- Vertically centered scrollable modal for add hearing-->
-        {{-- <div class="modal fade" id="addHearingModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+            tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
-
                     <div class="modal-header">
-                        <h5 class="modal-title">Add Hearing for: <b>{{ $case->title }}</b></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <h5 class="modal-title" id="exampleModalToggleLabel">Add Notes</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-
-                    <div class="modal-body">
-                        <form action="{{ route('admin.hearing.create', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
-
-                            <!-- Hearing Date -->
-                            <div class="mb-3">
-                                <label for="hearing_date" class="form-label">Hearing Date</label>
-                                <input type="datetime-local" class="form-control" name="hearing_date"
-                                    value="{{ old('hearing_date', date('Y-m-d\TH:i')) }}" required>
-                            </div>
-
-                            <!-- Notes -->
-                            <div class="mb-3">
-                                <label for="notes" class="form-label">Notes</label>
-                                <textarea class="form-control" name="notes" rows="3"></textarea>
-                            </div>
-
-                            <!-- Switch for Next Hearing -->
-                            <div class="mb-3 form-check form-switch">
-                                <input class="form-check-input " type="checkbox" id="is_next" name="is_next" value="1">
-                                <label class="form-check-label " for="is_next">Mark as Next Hearing</label>
-                            </div>
-
-                            <button class="btn btn-primary mt-2 ">Add Hearing</button>
-                        </form>
-                    </div>
-
-                </div>
-            </div>
-        </div> --}}
-
-{{-- model temp --}}
-        {{-- <div class="modal fade" id="oldHearingModal" tabindex="-1" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-
-                    <div class="modal-header">
-                        <h5 class="modal-title">Add Hearing Note (Previous Hearing)</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>  
-
                     <div class="modal-body">
                         <form action="{{ route('admin.hearing.old', Crypt::encrypt($case->id)) }}" method="POST">
                             @csrf
@@ -244,19 +211,21 @@
                             <button class="btn btn-primary">Update Old Hearing</button>
                         </form>
                     </div>
-
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal"
+                            data-bs-dismiss="modal">Add New Hearing</button>
+                    </div>
                 </div>
             </div>
-        </div> --}}
-        {{-- <div class="modal fade" id="newHearingModal" tabindex="-1" aria-hidden="true">
+        </div>
+        <div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
+            tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
-
                     <div class="modal-header">
-                        <h5 class="modal-title">Add New Hearing for <b>{{ $case->title }}</b></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <h5 class="modal-title" id="exampleModalToggleLabel2">Add New Hearing</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-
                     <div class="modal-body">
                         <form action="{{ route('admin.hearing.new', Crypt::encrypt($case->id)) }}" method="POST">
                             @csrf
@@ -272,88 +241,42 @@
                                 <textarea class="form-control" name="notes" rows="3"></textarea>
                             </div>
 
-                            <div class="form-check form-switch mb-3">
-                                <input class="form-check-input" type="checkbox" id="is_next" name="is_next" value="1">
-                                <label class="form-check-label" for="is_next">Mark as Next Hearing</label>
-                            </div>
+
 
                             <button class="btn btn-success">Add New Hearing</button>
                         </form>
                     </div>
-
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal"
+                            data-bs-dismiss="modal">Add Notes </button>
+                    </div>
                 </div>
             </div>
-        </div> --}}
+        </div>
 
 
 
 
+    @endsection
+    @section('scripts')
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const buttons = document.querySelectorAll(".hearing-btn");
+                const boxes = document.querySelectorAll(".hearing-box");
 
+                buttons.forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        let target = this.getAttribute("data-target");
 
+                        // Hide all boxes
+                        boxes.forEach(b => b.classList.add("d-none"));
 
-
-        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalToggleLabel">Add Notes</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-       <form action="{{ route('admin.hearing.old', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label class="form-label">Notes</label>
-                                <textarea class="form-control" name="notes" rows="4" required></textarea>
-                            </div>
-
-                            <button class="btn btn-primary">Update Old Hearing</button>
-                        </form>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal" data-bs-dismiss="modal">Add New Hearing</button>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalToggleLabel2">Add New Hearing</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <form action="{{ route('admin.hearing.new', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label class="form-label">Hearing Date</label>
-                                <input type="datetime-local" name="hearing_date" class="form-control"
-                                    value="{{ date('Y-m-d\TH:i') }}" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Notes (Required only if old hearing exists)</label>
-                                <textarea class="form-control" name="notes" rows="3"></textarea>
-                            </div>
-
-                            
-
-                            <button class="btn btn-success">Add New Hearing</button>
-                        </form>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal" data-bs-dismiss="modal">Add Notes </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-
+                        // Show selected box
+                        document.getElementById(target).classList.remove("d-none");
+                    });
+                });
+            });
+        </script>
     @endsection
 
 </div>

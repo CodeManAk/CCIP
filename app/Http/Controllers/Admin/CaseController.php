@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
 use App\Models\CaseType;
+use App\Models\Hearing;
+use App\Models\Party;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Yajra\DataTables\DataTables;
@@ -101,8 +103,18 @@ class CaseController extends Controller
     public function viewCase($id)
     {
         $caseId = Crypt::decrypt($id);
-        $case = Cases::with(['caseType', 'parties', 'hearings'])->findOrFail($caseId);
 
-        return view('admin.cases.view', compact('case'));
+        $case = Cases::with('caseType')->findOrFail($caseId);
+
+        $parties = [
+            'petitioner' => Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get(),
+            'respondent' => Party::where('case_id', $caseId)->where('party_type', 'respondent')->get(),
+        ];
+
+        $hearings = Hearing::where('case_id', $caseId)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admin.cases.view', compact('case', 'parties', 'hearings'));
     }
 }

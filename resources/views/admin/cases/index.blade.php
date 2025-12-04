@@ -39,12 +39,12 @@ $(document).ready(function () {
 
         columns: [
             { data: 'DT_RowIndex', orderable: false, searchable: false },
-            { data: 'case_number' },
-            { data: 'title' },
-            { data: 'case_type', name: 'caseType.type_name' }, 
-            { data: 'year' },
-            { data: 'status' },
-            { data: 'filing_date' },
+            { data: 'case_number', orderable: true, searchable: true },
+            { data: 'title' , orderable: false, searchable: true},
+            { data: 'case_type', name: 'caseType.type_name' , orderable: false, searchable: true}, 
+            { data: 'year' , orderable: true, searchable: false},
+            { data: 'status' , orderable: true, searchable: false},
+            { data: 'filing_date', orderable: true, searchable: true },
             { data: 'action', orderable: false, searchable: false },
         ]
     });
