@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CourtJudge;
 use App\Models\Judge;
 use App\Models\Court;
 use Illuminate\Http\Request;
@@ -30,6 +31,12 @@ class JudgeController extends Controller
         ]);
 
         Judge::create($request->all());
+        $judgeId = Judge::latest()->first()->id;
+        CourtJudge::create([
+            'case_id' => $request->court_id,
+            'judge_id' => $judgeId,
+        ]);
+        
         return redirect()->route('admin.judges.index')->with('success', 'Judge added successfully.');
     }
 
