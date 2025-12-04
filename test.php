@@ -54,7 +54,7 @@ admin panel improvements:
 8. list out all hearings in hearings page
 9. list out all judgements in judgements page
 10. assign judges to courts
-
+11. all hearings show in div tag inside case details page
 
 
 client panel:
@@ -72,6 +72,7 @@ datatable
 
 
 missing key encryprion
+php artisan key:generate
 
 
 
