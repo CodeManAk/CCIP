@@ -20,7 +20,7 @@ class CaseController extends Controller
     public function data(Request $request)
     {
         $query = Cases::with('caseType')->select('cases.*');
-        
+        dd($query);
         return DataTables::of($query)
             ->addIndexColumn()
             ->addColumn('case_type', function ($row) {
