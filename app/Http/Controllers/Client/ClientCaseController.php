@@ -10,7 +10,7 @@ class ClientCaseController extends Controller
 {
     public function index()
     {
-        $cases = Cases::with('caseType')->get();
+        $cases = Cases::with('caseType')->paginate(10);
 
         return view('client.cases.index', compact('cases'));
     }
