@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cases extends Model
 {
-    //
     protected $fillable = [
         'api_token',
         'case_number',
@@ -26,6 +25,12 @@ class Cases extends Model
 
     public function hearings()
     {
-        return $this->hasMany(Hearing::class);
+        return $this->hasMany(Hearing::class, 'case_id');
+    }
+
+    public function parties()
+    {
+        return $this->hasMany(Party::class, 'case_id');
     }
 }
+
