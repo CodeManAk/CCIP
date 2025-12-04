@@ -44,7 +44,7 @@ perfectly running with court and judges
 pending tasks:
 
 admin panel improvements:
-1. design improvement
+1. design improvement - [BY Km done]
 2. add search functionality in all tables
 3. add filtering functionality in all tables
 4. add pagination where necessary
@@ -72,3 +72,22 @@ datatable
 
 
 missing key encryprion
+
+
+
+
+
+=============================================================================================
+by Krupal
+| Part                                    | What We Added                                   | Why / Purpose                              | Method / Concept Used                |
+| --------------------------------------- | ----------------------------------------------- | ------------------------------------------ | ------------------------------------ |
+| **Sidebar Layout**                      | Fixed Left Navigation                           | So admin can navigate between pages easily | HTML + CSS + Bootstrap Icons         |
+| **Collapsible Sidebar**                 | Sidebar expands/collapses                       | Better UI on small screens and clean look  | `classList.toggle()` in JS           |
+| **Active Menu Highlight**               | Link becomes highlighted based on current route | User knows where they are                  | JS check: `window.location.pathname` |
+| **Header with Search Bar**              | Top navigation with search and user profile     | Common dashboard pattern                   | Bootstrap Styling                    |
+| **User Dropdown Menu**                  | Shows settings/logout on click                  | Better user experience                     | JS toggle dropdown                   |
+| **Responsive Design**                   | Works on mobile/tablet/desktop                  | Modern dashboard behavior                  | CSS `@media query`                   |
+| **Card UI on Content Area**             | Shadow, spacing, clean view                     | Professional look                          | CSS modern UI rules                  |
+| **Button Styling (Add Admin / Logout)** | Styled action buttons                           | Clear actions for user                     | Gradient buttons using CSS           |
+| **Breadcrumb Navigation**               | Shows current page path                         | Easy navigation understanding              | Bootstrap Breadcrumb                 |
+| **Modular Content Using Blade**         | `@yield('content')` inside layout               | Makes layout reusable across pages         | Laravel Blade Template System        |
