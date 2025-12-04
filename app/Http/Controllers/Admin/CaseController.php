@@ -4,117 +4,147 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cases;
+use App\Models\CaseType;
 use App\Models\Hearing;
 use App\Models\Party;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\DataTables;
 
 class CaseController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * DataTables JSON
      */
-    public function viewCase($id)
+    public function data(Request $request)
     {
-
+        $query = Cases::with('caseType')->select('cases.*');
         
+        return DataTables::of($query)
+            ->addIndexColumn()
+            ->addColumn('case_type', function ($row) {
+                return $row->caseType->type_name ?? 'N/A';
+            })
+            ->addColumn('actions', function ($row) {
+                $viewUrl = route('admin.case.view', Crypt::encrypt($row->id));
+                $editUrl = route('admin.cases.edit', $row->id);
 
-        $caseId = Crypt::decrypt($id);
-
-        $case = Cases::findOrFail($caseId);
-
-        // Get petitioner and respondent separately
-        $petitioner = Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get();
-        $respondent = Party::where('case_id', $caseId)->where('party_type', 'respondent')->get();
-
-        $hearings = Hearing::where('case_id', $caseId)->orderBy('id', 'desc')->get();
-
-
-        // Merge data in one combined array
-        $parties = [
-            'petitioner' => $petitioner,
-            'respondent' => $respondent,
-        ];
-
-        return view('admin.cases.view', compact('case', 'hearings','parties' ));
-
-    }
-
-    public function index()
-    {
-        $cases = Cases::with('caseType')->paginate(10);
-
-        return view('admin.cases.index', compact('cases'));
+                return '
+                    <a href="'.$viewUrl.'" class="btn btn-info btn-sm">View</a>
+                    <a href="'.$editUrl.'" class="btn btn-warning btn-sm">Edit</a>
+                ';
+            })
+            ->rawColumns(['actions'])
+            ->make(true);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * View Cases Listing Page
+     */
+    public function index()
+    {
+        return view('admin.cases.index');
+    }
+
+    /**
+     * View single case with parties + hearings
+     */
+    public function viewCase($id)
+    {
+        $caseId = Crypt::decrypt($id);
+
+        $case = Cases::with('caseType')->findOrFail($caseId);
+
+        $parties = [
+            'petitioner' => Party::where('case_id', $caseId)->where('party_type', 'petitioner')->get(),
+            'respondent' => Party::where('case_id', $caseId)->where('party_type', 'respondent')->get(),
+        ];
+
+        $hearings = Hearing::where('case_id', $caseId)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admin.cases.view', compact('case', 'parties', 'hearings'));
+    }
+
+    /**
+     * Show create form
      */
     public function create()
     {
-        // $case = Cases::find(1);
-        // echo $case->caseType->type_name;
-        // Cases::with('caseType')->get();
-
-        $caseTypes = \App\Models\CaseType::all();
-
+        $caseTypes = CaseType::all();
         return view('admin.cases.create', compact('caseTypes'));
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store new case
      */
     public function store(Request $request)
     {
         $request->validate([
-            'api_token' => '',
             'case_number' => ['required', Rule::unique('cases', 'case_number')],
             'title' => 'required|string|max:255',
-            'case_type_id' => 'required|integer|exists:case_types,id',
-            'year' => 'required|integer|max:'.date('Y'),
+            'case_type_id' => 'required|exists:case_types,id',
+            'year' => 'required|integer|max:' . date('Y'),
             'filing_date' => 'required|date|before_or_equal:today',
             'status' => 'required|in:pending,disposed',
             'isPublic' => 'required|boolean',
             'description' => 'nullable|string',
         ]);
-        // $case = new Cases();
+
         Cases::create($request->except('_token'));
 
-        // Cases::create($request->all());
-
-        return redirect()->route('admin.cases.index')->with('success', 'Case created successfully.');
+        return redirect()
+            ->route('admin.cases.index')
+            ->with('success', 'Case created successfully.');
     }
 
     /**
-     * Display the specified resource.
+     * Edit form
      */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $case = Cases::findOrFail($id);
+        $caseTypes = CaseType::all();
+
+        return view('admin.cases.edit', compact('case', 'caseTypes'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Update case
      */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $case = Cases::findOrFail($id);
+
+        $request->validate([
+            'case_number' => ['required', Rule::unique('cases', 'case_number')->ignore($case->id)],
+            'title' => 'required|string|max:255',
+            'case_type_id' => 'required|exists:case_types,id',
+            'year' => 'required|integer|max:' . date('Y'),
+            'filing_date' => 'required|date|before_or_equal:today',
+            'status' => 'required|in:pending,disposed',
+            'isPublic' => 'required|boolean',
+            'description' => 'nullable|string',
+        ]);
+
+        $case->update($request->except('_token'));
+
+        return redirect()
+            ->route('admin.cases.index')
+            ->with('success', 'Case updated successfully.');
     }
 
     /**
-     * Update the specified resource in storage.
+     * Delete case
      */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        Cases::destroy($id);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()
+            ->route('admin.cases.index')
+            ->with('success', 'Case deleted successfully.');
     }
 }

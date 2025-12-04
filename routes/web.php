@@ -54,8 +54,14 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('add', [AdminController::class, 'storeAdmin'])->name('add.store');
 
     // Case Management
+    Route::get('cases/data', [CaseController::class, 'data'])
+        ->name('cases.data');
+
     Route::resource('cases', CaseController::class);
-    Route::get('case/view/{id}', [CaseController::class, 'viewCase'])->name('case.view');
+    
+    Route::get('case/view/{id}', [CaseController::class, 'viewCase'])
+        ->name('case.view');
+
 
     // // store Parties for a case
 

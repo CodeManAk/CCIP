@@ -24,7 +24,9 @@
             <tbody>
                 @foreach($cases as $index => $case)
                 <tr>
-                    <td>{{ $index + 1 }}</td>
+                    <!-- Correct numbering with pagination -->
+                    <td>{{ $cases->firstItem() + $index }}</td>
+
                     <td>{{ $case->case_number }}</td>
                     <td>{{ $case->title }}</td>
                     <td>{{ $case->caseType->type_name ?? 'N/A' }}</td>
@@ -44,11 +46,15 @@
                             <span class="badge bg-secondary">No</span>
                         @endif
                     </td>
-
                 </tr>
                 @endforeach
             </tbody>
         </table>
+    </div>
+
+    <!-- Pagination UI -->
+    <div class="mt-3">
+        {{ $cases->links() }}
     </div>
 
 @else
