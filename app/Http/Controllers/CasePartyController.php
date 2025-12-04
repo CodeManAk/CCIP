@@ -93,11 +93,14 @@ class CasePartyController extends Controller
             ->select(
                 'parties.*',
                 'cases.title as case_title'
-            );      
+            );
+
         return DataTables::of($parties)
             ->addIndexColumn()
 
-            ->editColumn('party_name', fn ($row) => $row->party_name)
+            ->filterColumn('case_title', function ($query, $keyword) {
+                $query->whereRaw('LOWER(cases.title) LIKE ?', ['%'.strtolower($keyword).'%']);
+            })
 
             ->editColumn('party_type', fn ($row) => ucfirst($row->party_type))
 
@@ -107,7 +110,6 @@ class CasePartyController extends Controller
                 return '<a href="'.route('admin.parties.show', $row->id).'"
                      class="btn btn-info btn-sm">View</a>';
             })
-
             ->rawColumns(['action'])
             ->make(true);
     }

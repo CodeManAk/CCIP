@@ -9,3 +9,9 @@ add new case in database
 view single case page
 
 
+select count(*) as aggregate from
+ `parties` left join `cases` on 
+ `cases`.`id` = `parties`.`case_id` 
+ where (LOWER(`parties`.`party_name`) LIKE %case% 
+ or LOWER(`parties`.`party_type`) LIKE %case% 
+ or LOWER(`parties`.`case_title`) LIKE %case%))
