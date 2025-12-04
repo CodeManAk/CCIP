@@ -22,7 +22,7 @@
 
 @section('scripts')
 <script>
-$(function () {
+$(document).ready(function () {
     $('#caseTypeTable').DataTable({
         processing: true,
         serverSide: true,
