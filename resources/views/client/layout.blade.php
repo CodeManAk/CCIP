@@ -80,7 +80,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('client.cases.index') ? 'active' : '' }}" href="{{ route('client.cases.index') }}">
-                        <i class="bi bi-folder"></i> My Cases
+                        <i class="bi bi-folder"></i> All Cases
                     </a>
                 </li>
             </ul>

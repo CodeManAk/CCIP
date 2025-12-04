@@ -16,6 +16,7 @@ use App\Http\Controllers\Client\ClientRegisterController;
 use App\Http\Controllers\Client\ClientLoginController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientCaseController;
+use App\Http\Controllers\Client\clientCourtcontroller;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -113,16 +114,19 @@ Route::prefix('client')->name('client.')->group(function () {
     Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [ClientRegisterController::class, 'register'])->name('register.submit');
 
-
     // Auth Protected Routes
     Route::middleware('client.auth')->group(function () {
 
         Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
         Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
-        Route::get('/client/cases', [ClientCaseController::class, 'index'])->name('client.cases');
 
-        // FIXED route
-        Route::get('/cases', [App\Http\Controllers\Client\ClientCaseController::class, 'index'])
-            ->name('cases.index');
+       Route::get('/cases', [ClientCaseController::class, 'index'])->name('cases.index');
+    Route::get('/cases/{id}', [ClientCaseController::class, 'show'])->name('cases.show');
+
+        // Court View Only
+        Route::get('/courts', [ClientCourtController::class, 'index'])->name('courts.index');
+        Route::get('/courts/{id}', [ClientCourtController::class, 'show'])->name('courts.show');
+
     });
+
 });
