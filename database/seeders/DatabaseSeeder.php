@@ -14,12 +14,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminSeeder::class,
             CaseTypeSeeder::class,
+            court::class,
+            judge::class,
             CasesTableSeeder::class,
             PartiesTableSeeder::class,
             HearingsTableSeeder::class,
-            court::class,
-            judge::class,
-            CourtJudgeSeeder::class,
+            
         ]);
 
     }

@@ -98,6 +98,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('courts', CourtController::class);
     // Judges CRUD
     Route::resource('judges', JudgeController::class);
+    
 });
 
 // Route::resource('case-types', CaseTypeController::class);
