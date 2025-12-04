@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
@@ -7,10 +8,28 @@ use Illuminate\Http\Request;
 
 class CourtController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $courts = Court::with('judges')->paginate(10);
-        return view('admin.courts.index', compact('courts'));
+        if ($request->ajax()) {
+            $courts = Court::with('judges');
+
+            return datatables()->of($courts)
+                ->addColumn('judges', function ($row) {
+                    return $row->judges->pluck('name')->map(function ($name) {
+                        return "<span class='badge bg-info'>$name</span>";
+                    })->implode(' ');
+                })
+                ->addColumn('action', function ($row) {
+                    return '
+                    <a href="'.route('admin.courts.edit', $row->id).'" class="btn btn-warning btn-sm">Edit</a>
+                    <button onclick="deleteCourt('.$row->id.')" class="btn btn-danger btn-sm">Delete</button>
+                ';
+                })
+                ->rawColumns(['judges', 'action'])
+                ->make(true);
+        }
+
+        return view('admin.courts.index');
     }
 
     public function create()
@@ -19,17 +38,18 @@ class CourtController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $request->validate([
-            'name' => 'required',
-            'type' => 'nullable',
-            'location' => 'nullable'
-        ]);
+{
+    $request->validate([
+        'name' => 'required',
+    ]);
 
-        Court::create($request->all());
-        return redirect()->route('admin.courts.index')->with('success', 'Court added successfully.');
-    }
+    Court::create($request->all());
 
+    return redirect()->route('admin.courts.index')->with('success', 'Court added successfully.');
+}
+
+    
+    
     public function edit(Court $court)
     {
         return view('admin.courts.edit', compact('court'));
@@ -42,12 +62,14 @@ class CourtController extends Controller
         ]);
 
         $court->update($request->all());
+
         return redirect()->route('admin.courts.index')->with('success', 'Court updated successfully.');
     }
 
-    public function destroy(Court $court)
-    {
-        $court->delete();
-        return redirect()->route('admin.courts.index')->with('success', 'Court deleted.');
-    }
+    public function destroy($id)
+{
+    Court::findOrFail($id)->delete();
+    return response()->json(['status' => 'success']);
+}
+
 }

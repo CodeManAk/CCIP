@@ -9,20 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('judges', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('court_id');
+            $table->foreignId('court_id')->constrained('courts')->onDelete('cascade');
             $table->string('name');
-            $table->string('code')->nullable(); 
-            $table->string('experience_years')->nullable();
+            $table->string('code')->nullable();
+            $table->integer('experience_years')->nullable();
             $table->string('designation')->nullable();
             $table->date('appointed_at')->nullable();
             $table->date('retired_at')->nullable();
             $table->timestamps();
-
-            $table->foreign('court_id')->references('id')->on('courts')->onDelete('cascade');
         });
     }
 

@@ -4,16 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class judge extends Model
+class Judge extends Model
 {
-    protected $fillable = ['court_id', 'name','experience_years', 'code','designation','appointed_at','retired_at'];
-    public function judges()
-    {
-        return $this->hasMany(judge::class);
-    }
+    protected $fillable = [
+        'court_id','name','code','experience_years','designation','appointed_at','retired_at'
+    ];
 
-    public function courts()
+    public function court()
     {
-        return $this->belongsTo(Court::class, 'court_id', 'id');
+        return $this->belongsTo(Court::class);
     }
 }
+

@@ -12,7 +12,7 @@
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <table class="table table-bordered">
+    <table class="table table-bordered" id="judgeTable">
         <thead class="bg-light">
             <tr>
                 <th>ID</th>
@@ -22,33 +22,42 @@
                 <th width="180px">Actions</th>
             </tr>
         </thead>
-        <tbody>
-        @foreach($judges as $judge)
-        <tr>
-            <td>{{ $judge->id }}</td>
-            <td>{{ $judge->name }}</td>
-            <td>{{ $judge->designation ?? '-' }}</td>
-            
-            {{-- {{ dd($judge->court_id) }} --}}
-            <td>{{ $judge->courts->name ?? '-' }}</td>
-           
-            <td>
-                <a href="{{ route('admin.judges.edit', $judge->id) }}" class="btn btn-warning btn-sm">Edit</a>
-
-                <form action="{{ route('admin.judges.destroy', $judge->id) }}" method="POST" class="d-inline">
-                    @csrf @method('DELETE')
-                    <button class="btn btn-danger btn-sm"
-                        onclick="return confirm('Are you sure?')">Delete</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-        </tbody>
     </table>
 
-    <div class="paginationDiv">
-        {{ $judges->links('pagination::bootstrap-5') }}
-    </div>
-
 </div>
+@endsection
+
+@section('scripts')
+<script>
+$(function() {
+
+    $('#judgeTable').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('admin.judges.index') }}",
+        columns: [
+            { data: 'id', name: 'id' },
+            { data: 'name', name: 'name' },
+            { data: 'designation', name: 'designation' },
+            { data: 'court_name', name: 'court_name' },
+            { data: 'action', name: 'action', orderable: false, searchable: false },
+        ]
+    });
+
+});
+
+// delete function
+function deleteJudge(id) {
+    if (confirm("Are you sure?")) {
+        $.ajax({
+            url: "/admin/judges/" + id,
+            type: "DELETE",
+            data: {_token: "{{ csrf_token() }}"},
+            success: function() {
+                $('#judgeTable').DataTable().ajax.reload();
+            }
+        });
+    }
+}
+</script>
 @endsection

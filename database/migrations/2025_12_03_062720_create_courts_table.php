@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('courts', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('type')->nullable();   // e.g. District, Taluka, High Court, City Court
-            $table->string('location')->nullable(); // city/district
-            $table->timestamps();
-        });
+        $table->id();
+        $table->string('name');
+        $table->string('type')->nullable();
+        $table->string('location')->nullable();
+        $table->timestamps();
+    });
     }
 
     /**

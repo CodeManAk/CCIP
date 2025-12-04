@@ -1,28 +1,64 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Court;
 use App\Models\CourtJudge;
 use App\Models\Judge;
-use App\Models\Court;
 use Illuminate\Http\Request;
 
 class JudgeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $judges = Judge::with('courts')->paginate(10);
-        $courts = Court::all();
-        
-        return view('admin.judges.index', compact('judges','courts'));
+        if ($request->ajax()) {
+
+            $judges = Judge::with('court')->select('judges.*');
+
+            return datatables()->of($judges)
+                ->addColumn('court_name', function ($row) {
+                    return $row->court->name ?? '-';
+                })
+                ->addColumn('action', function ($row) {
+                    return '
+                    <a href="'.route('admin.judges.edit', $row->id).'" 
+                        class="btn btn-warning btn-sm">Edit</a>
+
+                    <button onclick="deleteJudge('.$row->id.')" 
+                        class="btn btn-danger btn-sm">Delete</button>
+                ';
+                })
+                ->rawColumns(['action'])
+                ->make(true);
+        }
+
+        return view('admin.judges.index');
     }
 
     public function create()
     {
         $courts = Court::all();
+
         return view('admin.judges.create', compact('courts'));
     }
 
+    // public function store(Request $request)
+    // {
+    //     $request->validate([
+    //         'court_id' => 'required',
+    //         'name' => 'required',
+    //     ]);
+
+    //     Judge::create($request->all());
+    //     $judgeId = Judge::latest()->first()->id;
+    //     CourtJudge::create([
+    //         'court_id' => $request->court_id,
+    //         'judge_id' => $judgeId,
+    //     ]);
+
+    //     return redirect()->route('admin.judges.index')->with('success', 'Judge added successfully.');
+    // }
     public function store(Request $request)
     {
         $request->validate([
@@ -31,12 +67,6 @@ class JudgeController extends Controller
         ]);
 
         Judge::create($request->all());
-        $judgeId = Judge::latest()->first()->id;
-        CourtJudge::create([
-            'case_id' => $request->court_id,
-            'judge_id' => $judgeId,
-        ]);
-        
         return redirect()->route('admin.judges.index')->with('success', 'Judge added successfully.');
     }
 
@@ -54,13 +84,14 @@ class JudgeController extends Controller
         ]);
 
         $judge->update($request->all());
+
         return redirect()->route('admin.judges.index')->with('success', 'Judge updated successfully.');
     }
 
     public function destroy(Judge $judge)
     {
         $judge->delete();
-        return redirect()->route('admin.judges.index')->with('success', 'Judge deleted.');
+
+         return view('admin.judges.index')->with('success', 'Judge Deleted successfully.');
     }
 }
-
