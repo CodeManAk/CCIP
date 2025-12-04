@@ -16,6 +16,7 @@ use App\Http\Controllers\Client\ClientRegisterController;
 use App\Http\Controllers\Client\ClientLoginController;
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientCaseController;
+use App\Http\Controllers\Admin\JudgmentController;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -85,6 +86,14 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Resource routes (index, create, store, edit, update, delete)
     Route::resource('case-types', CaseTypeController::class)
         ->except(['show']); // optional: remove show if unused
+
+
+    // Judgments
+    Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
+    Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
+    Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
+
+
 
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');

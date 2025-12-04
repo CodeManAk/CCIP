@@ -139,7 +139,7 @@
         <a href="{{ route('admin.cases.index') }}"><i class="bi bi-folder2-open"></i><span>Manage Cases</span></a>
         <a href="{{ route('admin.case-types.index') }}"><i class="bi bi-journal-text"></i><span>Case Types</span></a>
         <a href="#"><i class="bi bi-calendar-event"></i><span>Hearings</span></a>
-        <a href="#"><i class="bi bi-file-earmark-text"></i><span>Judgments</span></a>
+        <a href="{{ route('admin.judgment.index') }}"><i class="bi bi-file-earmark-text"></i><span>Judgments</span></a>
         <a href="{{ route('admin.parties.index') }}"><i class="bi bi-people"></i><span>Parties</span></a>
         <a href="{{ route('admin.courts.index') }}"><i class="bi bi-building"></i><span>Courts</span></a>
         <a href="{{ route('admin.judges.index') }}"><i class="bi bi-person-badge"></i><span>Judges</span></a>
