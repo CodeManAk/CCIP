@@ -76,11 +76,18 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
     Route::post('/hearing/{caseId}/store', [HearingController::class, 'store'])
         ->name('hearing.store');
+
+
+
+
     // Courts CRUD
     Route::resource('courts', CourtController::class);
     // Judges CRUD
     Route::resource('judges', JudgeController::class);
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 });
 
 // Route::resource('case-types', CaseTypeController::class);
