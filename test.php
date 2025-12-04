@@ -63,17 +63,30 @@ client panel:
 3. client can view all cases
 4. client can view hearings and judgements of cases
 
-
-
-
-
-div hide unhide 
 datatable
+div hide unhide 
 
 
-missing key encryprion
-php artisan key:generate
 
+
+******************************for installation steps*******************************
+composer install
+php artisan migrate
+php artisan migrate:fresh
+php artisan db:seed
+
+*missing key encryprion
+-php artisan key:generate
+
+*for install yajrabox
+composer require yajra/laravel-datatables:"^12.0"
+
+*Open the file bootstrap/providers.php for Laravel 12 then add following service provider.
+-Yajra\DataTables\DataTablesServiceProvider::class,
+
+
+and after that -run this
+php artisan vendor:publish --tag=datatables
 
 
 
@@ -92,3 +105,6 @@ by Krupal
 | **Button Styling (Add Admin / Logout)** | Styled action buttons                           | Clear actions for user                     | Gradient buttons using CSS           |
 | **Breadcrumb Navigation**               | Shows current page path                         | Easy navigation understanding              | Bootstrap Breadcrumb                 |
 | **Modular Content Using Blade**         | `@yield('content')` inside layout               | Makes layout reusable across pages         | Laravel Blade Template System        |
+
+
+

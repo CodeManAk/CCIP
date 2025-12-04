@@ -160,7 +160,7 @@
         </div>
 
         <div class="d-flex align-items-center gap-2">
-            <img src="https://via.placeholder.com/40" class="rounded-circle">
+            {{-- <img src="https://via.placeholder.com/40" class="rounded-circle"> --}}
             <span>Admin</span>
         </div>
     </div>
