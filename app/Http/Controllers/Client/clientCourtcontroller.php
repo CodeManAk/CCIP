@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
 use App\Models\Court;
+use App\Models\Judge;
 
 class ClientCourtController extends Controller
 {
@@ -14,8 +15,8 @@ class ClientCourtController extends Controller
     }
 
     public function show($id)
-    {
-        $court = Court::findOrFail($id);
-        return view('client.court.show', compact('court'));
-    }
+{
+    $court = Court::with('judges')->findOrFail($id);
+    return view('client.court.show', compact('court'));
+}
 }

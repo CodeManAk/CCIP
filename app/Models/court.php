@@ -12,9 +12,10 @@ class court extends Model
         'location'
     ];
 
-    public function judges()
-    {
-        return $this->hasMany(Judge::class);
-    }
+public function judges()
+{
+    return $this->hasMany(Judge::class, 'court_id');
+}
+
 
 }
