@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cases;
 use App\Models\Hearing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -9,49 +10,6 @@ use Illuminate\Support\Facades\Crypt;
 class HearingController extends Controller
 {
     //
-
-    // public function store(Request $request, $caseId)
-    // {
-    //     $caseId = Crypt::decrypt($caseId);
-
-    //     $request->validate([
-    //         'hearing_date' => 'required|date',
-    //         'notes' => 'nullable|string',
-    //         'is_next' => 'nullable|boolean',
-    //     ]);
-
-    //     // FIND existing next hearing (if any)
-    //     $previousNext = Hearing::where('case_id', $caseId)
-    //         ->where('is_next', true)
-    //         ->first();
-
-    //     // IF previous next hearing exists AND new one is marked as next
-    //     if ($previousNext && $request->is_next) {
-
-    //         // Notes are required for updating old hearing
-    //         if (! $request->notes || trim($request->notes) == '') {
-    //             return back()->with('error', 'Please add notes before updating next hearing.');
-    //         }
-
-    //         // Update previous next hearing → turn off next
-    //         $previousNext->update([
-    //             'is_next' => false,
-    //             'notes' => $previousNext->notes ?? 'Updated: '.$request->notes, // optional
-    //         ]);
-    //     }
-
-    //     // CREATE new hearing
-    //     Hearing::create([
-    //         'case_id' => $caseId,
-    //         'is_next' => $request->is_next ? 1 : 0,
-    //         'hearing_date' => $request->hearing_date,
-    //         'notes' => $request->notes,
-    //     ]);
-
-    //     return redirect()->route('admin.case.view', Crypt::encrypt($caseId))->with('success', 'Hearing added successfully.');
-    //     //
-
-    // }
 
     public function storeOld(Request $request, $caseId)
     {
@@ -116,16 +74,16 @@ class HearingController extends Controller
         return back()->with('success', 'New hearing added successfully.');
     }
 
-
-    //krupal
-    public function store(Request $request, $caseId){
-     $currentNext = Hearing::where('case_id', $caseId)
+    // krupal
+    public function store(Request $request, $caseId)
+    {
+        $currentNext = Hearing::where('case_id', $caseId)
             ->where('is_next', true)
             ->first();
 
         if ($request->is_next) {
 
-            if (!empty($request->notes)) {
+            if (! empty($request->notes)) {
                 return back()->with('error', 'Next scheduled hearing cannot contain notes.');
             }
 
@@ -137,8 +95,80 @@ class HearingController extends Controller
                 $currentNext->update(['is_next' => false]);
             }
         }
-return redirect()
+
+        return redirect()
             ->route('admin.case.view', Crypt::encrypt($caseId))
             ->with('success', 'Hearing saved successfully.');
+    }
+
+    // ////////////////////////
+
+    public function index(Request $request)
+{
+    if ($request->ajax()) {
+
+        $hearing = Hearing::with('case')->select('hearings.*');
+
+        return datatables()->of($hearing)
+            ->addColumn('title', function ($row) {
+                return $row->case->title ?? '-';
+            })
+            ->addColumn('is_next', function ($row) {
+                return $row->is_next ? '<span class="badge bg-success">Next Hearing</span>' 
+                                     : '<span class="badge bg-secondary">Past</span>';
+            })
+            ->addColumn('action', function ($row) {
+                return '
+                    <a href="' . route('admin.hearing.edit', $row->id) . '" 
+                        class="btn btn-warning btn-sm">Edit</a>
+
+                    <button onclick="deleteHearing(' . $row->id . ')" 
+                        class="btn btn-danger btn-sm">Delete</button>
+                ';
+            })
+            ->rawColumns(['is_next', 'action'])
+            ->make(true);
+    }
+
+    return view('admin.hearing.index');
 }
+    public function show(Hearing $hearing) {}
+
+    public function edit($id)
+{
+    $hearing = Hearing::findOrFail($id);
+    $cases = Cases::all(); 
+
+    return view('admin.hearing.edit', compact('hearing', 'cases'));
+}
+public function update(Request $request, $id)
+{
+    $request->validate([
+        'case_id' => 'required|exists:cases,id',
+        'hearing_date' => 'required|date',
+        'is_next' => 'required|boolean',
+        'notes' => 'nullable|string'
+    ]);
+
+    $hearing = Hearing::findOrFail($id);
+
+    $hearing->update([
+        'case_id' => $request->case_id,
+        'hearing_date' => $request->hearing_date,
+        'is_next' => $request->is_next,
+        'notes' => $request->notes
+    ]);
+
+    return redirect()->route('admin.hearing.index')
+                     ->with('success', 'Hearing updated successfully!');
+}
+
+
+
+    public function destroy($id)
+    {
+        Hearing::find($id)->delete();
+
+        return redirect()->route('admin.hearing.index')->with('success', 'Hearing deleted successfully.');
+    }
 }

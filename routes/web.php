@@ -4,20 +4,19 @@ use App\Http\Controllers\Admin\CaseController;
 use App\Http\Controllers\Admin\CaseTypeController;
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\Admin\JudgeController;
+use App\Http\Controllers\Admin\JudgmentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
-
 use App\Http\Controllers\CasePartyController;
+use App\Http\Controllers\Client\ClientCaseController;
+use App\Http\Controllers\Client\clientCourtcontroller;
+use App\Http\Controllers\Client\ClientDashboardController;
+use App\Http\Controllers\Client\ClientLoginController;
+use App\Http\Controllers\Client\ClientRegisterController;
 use App\Http\Controllers\HearingController;
 use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Client\ClientRegisterController;
-use App\Http\Controllers\Client\ClientLoginController;
-use App\Http\Controllers\Client\ClientDashboardController;
-use App\Http\Controllers\Client\ClientCaseController;
-use App\Http\Controllers\Admin\JudgmentController;
-use App\Http\Controllers\Client\clientCourtcontroller;
 /*
 |--------------------------------------------------------------------------
 | Public Routes
@@ -55,7 +54,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('add', [AdminController::class, 'storeAdmin'])->name('add.store');
 
     // Case Management
-     Route::get('cases/data', [CaseController::class, 'data'])
+    Route::get('cases/data', [CaseController::class, 'data'])
         ->name('cases.data');
 
     Route::resource('cases', CaseController::class);
@@ -63,10 +62,17 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('case/view/{id}', [CaseController::class, 'viewCase'])
         ->name('case.view');
 
-
     // // store Parties for a case
 
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
+
+    // hearing show and edit
+    // hearing show and edit
+    Route::get('hearing/index', [HearingController::class, 'index'])->name('hearing.index');
+    Route::get('hearing/{id}/edit', [HearingController::class, 'edit'])->name('hearing.edit');
+    Route::post('hearing/show', [HearingController::class, 'show'])->name('hearing.show');
+    Route::put('/hearing/{id}',[HearingController::class, 'update'])->name('hearing.update');
+
 
     // Hearings for a case
     // Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
@@ -88,13 +94,10 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('case-types', CaseTypeController::class)
         ->except(['show']); // optional: remove show if unused
 
-
     // Judgments
     Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
     Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
     Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
-
-
 
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
@@ -108,7 +111,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('courts', CourtController::class);
     // Judges CRUD
     Route::resource('judges', JudgeController::class);
-    
+
 });
 
 // Route::resource('case-types', CaseTypeController::class);
@@ -129,8 +132,8 @@ Route::prefix('client')->name('client.')->group(function () {
         Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
         Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
 
-       Route::get('/cases', [ClientCaseController::class, 'index'])->name('cases.index');
-    Route::get('/cases/{id}', [ClientCaseController::class, 'show'])->name('cases.show');
+        Route::get('/cases', [ClientCaseController::class, 'index'])->name('cases.index');
+        Route::get('/cases/{id}', [ClientCaseController::class, 'show'])->name('cases.show');
 
         // Court View Only
         Route::get('/courts', [ClientCourtController::class, 'index'])->name('courts.index');
