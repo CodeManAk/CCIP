@@ -83,6 +83,12 @@
                         <i class="bi bi-folder"></i> All Cases
                     </a>
                 </li>
+
+                   <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('client.cases.index') ? 'active' : '' }}" href="{{ route('client.courts.index') }}">
+                        <i class="bi bi-folder"></i> All Courts
+                    </a>
+                </li>
             </ul>
 
             <!-- Logout -->
