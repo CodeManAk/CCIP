@@ -67,7 +67,7 @@ admin panel improvements:
 
 
 client panel:
-4. client can judgements of cases
+4. client can SEE judgements of cases
 
 
 datatable
