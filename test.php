@@ -43,27 +43,27 @@ Day 4 (CCIP)
 3. client can view all cases with case case-type
 4. client can see all avilable court with judge detail DONE
 5. client can view hearings of case
-
 admin
 -modify judge and court tables logic
 -make all tables to datatable
 
+Day-5 (CCIP)
+1. design improvement - [BY Km done]
+2. add search functionality in all tables
+3. add filtering functionality in all tables
+4. list out all hearings in hearings page
+5. assign judges to courts
+6. all hearings shoud be hide and when click on view button show sepcific hearing details
 
 
 pending tasks:
 
 admin panel improvements:
-1. design improvement - [BY Km done]
-2. add search functionality in all tables
-3. add filtering functionality in all tables
-4. add pagination where necessary
+
 5. add court in cases
 6. assign judges to cases
 7. add juggement in cases
-8. list out all hearings in hearings page
 9. list out all judgements in judgements page
-10. assign judges to courts
-11. all hearings show in div tag inside case details page
 
 
 client panel:
@@ -114,4 +114,7 @@ by Krupal
 | **Modular Content Using Blade**         | `@yield('content')` inside layout               | Makes layout reusable across pages         | Laravel Blade Template System        |
 
 
-
+Learn ::
+Impliment Auth For Admin and client login.
+uuid
+publish/unpublish switch in all data table.

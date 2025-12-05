@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin;
 use App\Models\Cases;
+use App\Models\Client;
 use App\Models\Judgment;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class AdminController extends Controller
         $totalCases = Cases::count();
         $pendingCases = Cases::where('status', 'Pending')->count();
         $totalJudgments = Judgment::count();
-        $totalUsers = User::count();
+        $totalUsers = Client::count();
 
         // Load latest 10 cases with relationship (optimized)
         $recentCases = Cases::where('status', 'Pending')->with('caseType')->take(10)->orderByDesc('filing_date')->get();

@@ -15,7 +15,7 @@
         <table class="table table-bordered" id="hearingTable">
             <thead class="bg-light">
                 <tr>
-                    <th>ID</th>
+                    {{-- <th>ID</th> --}}
                     <th>Case Title</th>
                     <th>Is Next</th>
                     <th>Hearing Date</th>
@@ -38,10 +38,10 @@
                     serverSide: true,
                     ajax: "{{ route('admin.hearing.index') }}",
                     columns: [
-                        { data: 'id', name: 'id', orderable: true, searchable: true },
+                        // { data: 'id', name: 'id', orderable: true, searchable: true },
                         { data: 'title', name: 'title', orderable: true, searchable: true },
                         { data: 'is_next', name: 'is_next', orderable: true, searchable: false },
-                        { data: 'hearing_date', name: 'hearing_date', orderable: true, searchable: true },
+                        { data: 'hearing_date', name: 'hearing_date', orderable: true, searchable: false },
                         { data: 'notes', name: 'notes', orderable: false, searchable: true },
                         { data: 'action', name: 'action', orderable: false, searchable: false },
                     ]

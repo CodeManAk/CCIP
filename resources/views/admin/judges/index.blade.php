@@ -15,7 +15,7 @@
     <table class="table table-bordered" id="judgeTable">
         <thead class="bg-light">
             <tr>
-                <th>ID</th>
+                {{-- <th>ID</th> --}}
                 <th>Judge Name</th>
                 <th>Designation</th>
                 <th>Court</th>
@@ -36,7 +36,7 @@ $(document).ready(function() {
         serverSide: true,
         ajax: "{{ route('admin.judges.index') }}",
         columns: [
-            { data: 'id', name: 'id' },
+            // { data: 'id', name: 'id' },
             { data: 'name', name: 'name' },
             { data: 'designation', name: 'designation' },
             { data: 'court_name', name: 'court_name' },

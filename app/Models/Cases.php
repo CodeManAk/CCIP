@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 class Cases extends Model
 {
     protected $fillable = [
-        'api_token',
         'case_number',
         'title',
         'case_type_id',

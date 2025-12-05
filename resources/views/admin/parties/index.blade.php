@@ -7,7 +7,7 @@
         <table class="table table-bordered" id="partyTable">
             <thead>
                 <tr>
-                    <th>#</th>
+                    {{-- <th>#</th> --}}
                     <th>Party Name</th>
                     <th>Party Type</th>
                     <th>Case ID</th>
@@ -29,7 +29,7 @@
                 ajax: "{{ route('admin.parties.data') }}",
 
                 columns: [
-                    { data: 'DT_RowIndex', orderable: false, searchable: false },
+                    // { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'party_name', orderable: true, searchable: true },
                     { data: 'party_type', orderable: true, searchable: true },
                     { data: 'case_id', orderable: true, searchable: false },

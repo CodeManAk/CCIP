@@ -14,7 +14,7 @@
 <table id="caseTable" class="table table-bordered table-striped">
     <thead>
         <tr>
-            <th>#</th>
+            {{-- <th>#</th> --}}
             <th>Case Number</th>
             <th>Title</th>
             <th>Type</th>
@@ -38,7 +38,7 @@ $(document).ready(function () {
         ajax: "{{ route('admin.cases.data') }}",
 
         columns: [
-            { data: 'DT_RowIndex', orderable: false, searchable: false },
+            // { data: 'DT_RowIndex', orderable: false, searchable: false },
             { data: 'case_number', orderable: true, searchable: true },
             { data: 'title' , orderable: false, searchable: true},
             { data: 'case_type', name: 'caseType.type_name' , orderable: false, searchable: true}, 
@@ -46,7 +46,8 @@ $(document).ready(function () {
             { data: 'status' , orderable: true, searchable: false},
             { data: 'filing_date', orderable: true, searchable: true },
             { data: 'action', orderable: false, searchable: false },
-        ]
+        ],
+        order: [6, 'desc']
     });
 
 });

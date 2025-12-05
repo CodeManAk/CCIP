@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('cases', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('api_token', 80)->nullable();
             $table->string('case_number')->required()->unique();
             $table->string('title')->required();
             $table->unsignedBigInteger('case_type_id')->required()->foreign()->references('id')->on('case_types');

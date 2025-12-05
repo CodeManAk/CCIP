@@ -34,7 +34,7 @@ class AdminLoginController extends Controller
         $token = Str::random(60);
 
         // Store session
-        session(['admin_token' => $admin->api_token]);
+        session(['admin_token' => $token]);
 
         // Save token
         $admin->api_token = $token;

@@ -18,6 +18,9 @@ class CaseTypeController extends Controller
 
         return DataTables::of($query)
             ->addIndexColumn()
+            ->addColumn('created_at', function ($row) {
+                return date('Y-m-d', strtotime($row->created_at));
+            })
             ->addColumn('actions', function ($row) {
                 $editUrl = route('admin.case-types.edit', $row->id);
                 $deleteUrl = route('admin.case-types.destroy', $row->id);

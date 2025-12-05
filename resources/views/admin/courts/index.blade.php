@@ -9,7 +9,7 @@
     <table class="table table-bordered" id="courtTable">
         <thead>
             <tr>
-                <th>ID</th>
+                {{-- <th>ID</th> --}}
                 <th>Name</th>
                 <th>Type</th>
                 <th>Location</th>
@@ -31,7 +31,7 @@ $(function(){
         serverSide: true,
         ajax: "{{ route('admin.courts.index') }}",
         columns: [
-            {data:'id'},
+            // {data:'id'},
             {data:'name'},
             {data:'type'},
             {data:'location'},
