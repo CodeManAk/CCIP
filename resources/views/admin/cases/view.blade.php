@@ -1,280 +1,291 @@
+@extends('layouts.admin')
 
-    @extends('layouts.admin')
+@section('content')
 
-    @section('content')
+    <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary mb-5">Back</a>
+    <h3>Case Details</h3>
 
-        <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary mb-5">Back</a>
-        <h3>Case Details</h3>
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+    @if(session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
 
-        <table class="table table-bordered">
-            <tr>
-                <th>ID</th>
-                <td>{{ $case->id }}</td>
-            </tr>
-            <tr>
-                <th>Case Title</th>
-                <td>{{ $case->title }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ $case->description }}</td>
-            </tr>
-            <tr>
-                <th>Status</th>
-                <td>{{ $case->status }}</td>
-            </tr>
-            <tr>
-                <th>Created At</th>
-                <td>{{ $case->created_at }}</td>
-            </tr>
-        </table>
-        <div class="mb-3">
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
-                {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
-                Add Party
-            </button>
-            <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
-                {{-- {{ route('admin.party.create', Crypt::encrypt($case->id)) }} --}}
-                Add Hearing & Notes
-            </button>
-            {{-- <a href="{{ route('admin.case.hearing.create', Crypt::encrypt($case->id)) }}"
-                class="btn btn-success btn-sm">
-                Add Hearing
-            </a> --}}
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ $case->id }}</td>
+        </tr>
+        <tr>
+            <th>Case Title</th>
+            <td>{{ $case->title }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ $case->description }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ $case->status }}</td>
+        </tr>
+        <tr>
+            <th>Created At</th>
+            <td>{{ $case->created_at }}</td>
+        </tr>
+    </table>
 
-            <a href="{{ route('admin.case.judgement.create', Crypt::encrypt($case->id)) }}" class="btn btn-warning ">
-                Add Judgement
-            </a>
-        </div>
-        <div class="container p-5">
-            <div class="row justify-content-center align-items-center">
-                <div class="col-md-8">
-                    <h2>Case {{ strtoupper($case->title) }} : Parties</h2>
+    <div>
+        <h4>Court & Judges</h4>
 
-                    <table class="table table-bordered">
+        <p><strong>Court:</strong>
+            @if($case->judges->count())
+                {{ $case->judges->first()->court->name ?? 'N/A' }}
+            @else
+                N/A
+            @endif
+        </p>
 
-                        {{-- Loop through main array --}}
-                        @foreach ($parties as $type => $items)
+        <p><strong>Judges Assigned:</strong></p>
+        <ul>
+            @forelse($case->judges as $judge)
+                <li>{{ $judge->name }}</li>
+            @empty
+                <li>No judges assigned.</li>
+            @endforelse
+        </ul>
+    </div>
 
-                            <tr class="">
-                                <th colspan="2" class="bg-dark text-white text-center pt-3 justify-text-center">
-                                    {{ strtoupper($type) }}
-                                </th>
+
+    <div class="mb-3">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+            Add Party
+        </button>
+
+        <button type="button" class="btn btn-success " data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
+            Add Hearing & Notes
+        </button>
+
+        <a href="{{ route('admin.case.judgement.create', Crypt::encrypt($case->id)) }}" class="btn btn-warning ">
+            Add Judgement
+        </a>
+    </div>
+
+    <div class="container p-5">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-8">
+
+                {{-- PARTIES --}}
+                <h2>Case {{ strtoupper($case->title) }} : Parties</h2>
+
+                <table class="table table-bordered">
+
+                    @foreach ($parties as $type => $items)
+                        <tr>
+                            <th colspan="2" class="bg-dark text-white text-center pt-3">
+                                {{ strtoupper($type) }}
+                            </th>
+                        </tr>
+
+                        @forelse ($items as $p)
+                            <tr>
+                                <td width="200"><b>Name</b></td>
+                                <td>{{ $p->party_name }}</td>
                             </tr>
+                        @empty
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">No {{ $type }} added</td>
+                            </tr>
+                        @endforelse
+                    @endforeach
 
-                            @forelse ($items as $p)
-                                <tr>
-                                    <td width="200"><b>Name</b></td>
-                                    <td>{{ $p->party_name }}</td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="2" class="text-center text-muted">No {{ $type }} added</td>
-                                </tr>
-                            @endforelse
+                </table>
+                <h4 class="mt-4">Court</h4>
 
-                        @endforeach
+                @if($case->court)
+                    <p>{{ $case->court->name }} ({{ $case->court->type }})</p>
+                @else
+                    <p class="text-muted">No court assigned to this case.</p>
+                @endif
 
-                    </table>
 
-                    <h4 class="mt-4">Hearing Details</h4>
+                {{-- HEARINGS --}}
+                <h4 class="mt-4">Hearing Details</h4>
 
-                    {{-- Hearing Buttons --}}
-                    @if ($hearings->count())
-                        <div class="mb-3">
-                            @foreach ($hearings as $hearing)
-                                <button class="btn btn-outline-primary btn-sm hearing-btn" data-target="hearing-{{ $loop->index }}">
-                                    Hearing {{ $hearings->count() - $loop->index }}
-                                </button>
-                            @endforeach
-                        </div>
-
-                        {{-- Hearing Content Boxes --}}
+                @if ($hearings->count())
+                    <div class="mb-3">
                         @foreach ($hearings as $hearing)
-                            <div id="hearing-{{ $loop->index }}" class="hearing-box {{ $loop->first ? '' : 'd-none' }}"
-                                style="background:#fff; padding:18px; border-radius:10px; border:1px solid #cfcfcf; font-size:15px; line-height:1.6;">
-                                <strong class="d-block mb-2" style="font-size:16px;">
-                                    ━━━ HEARING RECORD ━━━
-                                </strong>
-
-                                <p><strong>📌 Hearing No.:</strong> {{ $hearings->count() - $loop->index }}</p>
-                                <p><strong>📅 Date:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}
-                                </p>
-                                <p><strong>🕒 Time:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}
-                                </p>
-                                <p><strong>⚖ Status:</strong> {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}</p>
-
-                                <p class="mt-3"><strong>📝 Notes:</strong><br>
-                                    {{ $hearing->notes ?: 'No notes available.' }}
-                                </p>
-
-                                <strong class="d-block mt-2">
-                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━
-                                </strong>
-                            </div>
+                            <button class="btn btn-outline-primary btn-sm hearing-btn" data-target="hearing-{{ $loop->index }}">
+                                Hearing {{ $hearings->count() - $loop->index }}
+                            </button>
                         @endforeach
-
-                    @else
-                        <p class="text-muted">No hearings available.</p>
-                    @endif
-
-
-
-                </div>
-            </div>
-
-
-        </div>
-        <!-- Vertically centered scrollable modal for add party-->
-
-
-        <div class="modal fade " id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Add New Party for :<b>{{ $case->title }}</b></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body">
-                        <div class="row justify-content-center align-items-center">
-                            <div class="col">
-                                @if ($errors->any())
-                                    <div class="alert alert-danger">
-                                        <ul>
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endif
 
-                                <form method="POST" action="{{ route('admin.party.store', $case->id) }}">
-                                    @csrf
+                    @foreach ($hearings as $hearing)
+                        <div id="hearing-{{ $loop->index }}" class="hearing-box {{ $loop->first ? '' : 'd-none' }}"
+                            style="background:#fff; padding:18px; border-radius:10px; border:1px solid #cfcfcf; font-size:15px; line-height:1.6;">
+                            <strong class="d-block mb-2" style="font-size:16px;">
+                                ━━━ HEARING RECORD ━━━
+                            </strong>
 
-                                    <div class="mb-3">
-                                        <label for="pName" class="form-label">Party Name</label>
-                                        <input type="pName" class="form-control" id="pName" name="pName" required
-                                            value="{{ old('pName') }}">
-                                    </div>
+                            <p><strong>📌 Hearing No.:</strong> {{ $hearings->count() - $loop->index }}</p>
+                            <p><strong>📅 Date:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('d M Y') }}</p>
+                            <p><strong>🕒 Time:</strong> {{ \Carbon\Carbon::parse($hearing->hearing_date)->format('h:i A') }}</p>
+                            <p><strong>⚖ Status:</strong> {{ $hearing->is_next ? 'Next Hearing' : 'Past Hearing' }}</p>
 
-                                    <div class="mb-3">
-                                        <label for="partyType" class="form-label">Party Type</label>
-                                        <select name="partyType" id="partyType" class="form-control" required>
-                                            <option value="" disabled>-- Select Party Type --</option>
+                            <p class="mt-3"><strong>📝 Notes:</strong><br>
+                                {{ $hearing->notes ?: 'No notes available.' }}
+                            </p>
 
-                                            <option value="petitioner">Petitioner</option>
-                                            <option value="respondent">Respondent</option>
+                            <strong class="d-block mt-2">━━━━━━━━━━━━━━━━━━━━━━━━━━</strong>
+                        </div>
+                    @endforeach
 
-                                            </option>
+                @else
+                    <p class="text-muted">No hearings available.</p>
+                @endif
 
-                                        </select>
-                                    </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- MODALS (UNCHANGED) --}}
+
+    <div class="modal fade " id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Add New Party for :<b>{{ $case->title }}</b></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col">
+                            @if ($errors->any())
+                                <div class="alert alert-danger">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
+
+                            <form method="POST" action="{{ route('admin.party.store', $case->id) }}">
+                                @csrf
+
+                                <div class="mb-3">
+                                    <label for="pName" class="form-label">Party Name</label>
+                                    <input type="pName" class="form-control" id="pName" name="pName" required
+                                        value="{{ old('pName') }}">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="partyType" class="form-label">Party Type</label>
+                                    <select name="partyType" id="partyType" class="form-control" required>
+                                        <option value="" disabled>-- Select Party Type --</option>
+
+                                        <option value="petitioner">Petitioner</option>
+                                        <option value="respondent">Respondent</option>
+
+                                        </option>
+
+                                    </select>
+                                </div>
 
 
 
-                                    <button type="submit" class="btn btn-primary mt-3">Create Party</button>
-                                    <a href="{{ route('admin.case.view', Crypt::encrypt($case->id)) }}"
-                                        class="btn btn-secondary mt-3">Cancel</a>
-                                </form>
+                                <button type="submit" class="btn btn-primary mt-3">Create Party</button>
+                                <a href="{{ route('admin.case.view', Crypt::encrypt($case->id)) }}"
+                                    class="btn btn-secondary mt-3">Cancel</a>
+                            </form>
 
-                            </div>
                         </div>
                     </div>
+                </div>
 
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+        tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalToggleLabel">Add Notes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ route('admin.hearing.old', Crypt::encrypt($case->id)) }}" method="POST">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" name="notes" rows="4" required></textarea>
+                        </div>
+
+                        <button class="btn btn-primary">Update Old Hearing</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal"
+                        data-bs-dismiss="modal">Add New Hearing</button>
                 </div>
             </div>
         </div>
-        <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
-            tabindex="-1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalToggleLabel">Add Notes</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form action="{{ route('admin.hearing.old', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
+    </div>
+    <div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
+        tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalToggleLabel2">Add New Hearing</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ route('admin.hearing.new', Crypt::encrypt($case->id)) }}" method="POST">
+                        @csrf
 
-                            <div class="mb-3">
-                                <label class="form-label">Notes</label>
-                                <textarea class="form-control" name="notes" rows="4" required></textarea>
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Hearing Date</label>
+                            <input type="datetime-local" name="hearing_date" class="form-control"
+                                value="{{ date('Y-m-d\TH:i') }}" required>
+                        </div>
 
-                            <button class="btn btn-primary">Update Old Hearing</button>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal"
-                            data-bs-dismiss="modal">Add New Hearing</button>
-                    </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes (Required only if old hearing exists)</label>
+                            <textarea class="form-control" name="notes" rows="3"></textarea>
+                        </div>
+
+
+
+                        <button class="btn btn-success">Add New Hearing</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal"
+                        data-bs-dismiss="modal">Add Notes </button>
                 </div>
             </div>
         </div>
-        <div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2"
-            tabindex="-1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalToggleLabel2">Add New Hearing</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <form action="{{ route('admin.hearing.new', Crypt::encrypt($case->id)) }}" method="POST">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label class="form-label">Hearing Date</label>
-                                <input type="datetime-local" name="hearing_date" class="form-control"
-                                    value="{{ date('Y-m-d\TH:i') }}" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Notes (Required only if old hearing exists)</label>
-                                <textarea class="form-control" name="notes" rows="3"></textarea>
-                            </div>
+    </div>
 
 
+@endsection
 
-                            <button class="btn btn-success">Add New Hearing</button>
-                        </form>
-                    </div>
-                    <div class="modal-footer">
-                        <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal"
-                            data-bs-dismiss="modal">Add Notes </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+@section('scripts')
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll(".hearing-btn");
+            const boxes = document.querySelectorAll(".hearing-box");
 
-
-
-
-    @endsection
-    @section('scripts')
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const buttons = document.querySelectorAll(".hearing-btn");
-                const boxes = document.querySelectorAll(".hearing-box");
-
-                buttons.forEach(btn => {
-                    btn.addEventListener("click", function () {
-                        let target = this.getAttribute("data-target");
-
-                        // Hide all boxes
-                        boxes.forEach(b => b.classList.add("d-none"));
-
-                        // Show selected box
-                        document.getElementById(target).classList.remove("d-none");
-                    });
+            buttons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    let target = this.getAttribute("data-target");
+                    boxes.forEach(b => b.classList.add("d-none"));
+                    document.getElementById(target).classList.remove("d-none");
                 });
             });
-        </script>
-    @endsection
-
+        });
+    </script>
+@endsection

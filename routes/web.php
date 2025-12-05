@@ -56,6 +56,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Case Management
     Route::get('cases/data', [CaseController::class, 'data'])
         ->name('cases.data');
+        Route::get('/get-judges/{courtId}', [JudgeController::class, 'getByCourt']);
 
     Route::resource('cases', CaseController::class);
 

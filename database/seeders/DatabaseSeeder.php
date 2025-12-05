@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             CasesTableSeeder::class,
             PartiesTableSeeder::class,
             HearingsTableSeeder::class,
-            
+            CaseJudgePivotSeeder::class,
         ]);
 
     }

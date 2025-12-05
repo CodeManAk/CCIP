@@ -1,10 +1,9 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class court extends Model
+class Court extends Model
 {
     protected $fillable = [
         'name',
@@ -12,10 +11,14 @@ class court extends Model
         'location'
     ];
 
-public function judges()
+    public function judges()
 {
     return $this->hasMany(Judge::class, 'court_id');
 }
 
+public function cases()
+{
+    return $this->hasMany(Cases::class, 'court_id');
+}
 
 }

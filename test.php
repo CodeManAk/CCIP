@@ -54,13 +54,13 @@ Day-5 (CCIP)
 4. list out all hearings in hearings page
 5. assign judges to courts
 6. all hearings shoud be hide and when click on view button show sepcific hearing details
+7. add court&judges in cases
 
 
 pending tasks:
 
 admin panel improvements:
 
-5. add court in cases
 6. assign judges to cases
 7. add juggement in cases
 9. list out all judgements in judgements page

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -29,5 +30,18 @@ class Cases extends Model
     public function parties()
     {
         return $this->hasMany(Party::class, 'case_id');
+    }
+
+    // Many-to-Many relationship with Judge through pivot table with court_id in pivot
+    public function judges()
+    {
+        return $this->belongsToMany(Judge::class, 'case_judge', 'case_id', 'judge_id')
+            ->withPivot('court_id')
+            ->withTimestamps();
+    }
+
+    public function court()
+    {
+        return $this->belongsTo(Court::class, 'court_id'); // if case has one court
     }
 }

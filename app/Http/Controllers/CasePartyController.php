@@ -24,11 +24,12 @@ class CasePartyController extends Controller
         // Validate the incoming request data
         $request->validate([
             'pName' => 'required|string|max:255',
-            'partyType' => 'required|',
+            'partyType' => 'required|string',
         ]);
 
         // Find the case by id
-        $case = Cases::find($id)->first();
+        $case = Cases::find($id);   // <-- FIXED
+
         if (! $case) {
             return redirect()->back()->with('error', 'Case not found.');
         }
@@ -36,12 +37,13 @@ class CasePartyController extends Controller
         // Create a new party associated with the case
         Party::create([
             'case_id' => $case->id,
-            'party_name' => $request->input('pName'),
-            'party_type' => $request->input('partyType'),
+            'party_name' => $request->pName,
+            'party_type' => $request->partyType,
         ]);
 
-        return redirect()->route('admin.case.view', Crypt::encrypt($id))->with('success', 'Party added successfully.');
-
+        return redirect()
+            ->route('admin.case.view', Crypt::encrypt($id))
+            ->with('success', 'Party added successfully.');
     }
 
     public function index()

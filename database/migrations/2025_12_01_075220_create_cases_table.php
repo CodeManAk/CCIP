@@ -13,19 +13,34 @@ return new class extends Migration
     {
         Schema::create('cases', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('case_number')->required()->unique();
-            $table->string('title')->required();
-            $table->unsignedBigInteger('case_type_id')->required()->foreign()->references('id')->on('case_types');
-            $table->integer('year')->required();
-            $table->date('filing_date')->required();
+
+            // Case basics
+            $table->string('case_number')->unique();
+            $table->string('title');
+
+            // Foreign keys
+            $table->unsignedBigInteger('case_type_id');
+            $table->unsignedBigInteger('court_id')->nullable();  // <-- ADDED
+
+            $table->integer('year');
+            $table->date('filing_date');
             $table->enum('status', ['pending', 'disposed'])->default('pending');
             $table->enum('isPublic', ['1', '0'])->default('1');
+
             $table->text('description')->nullable();
+
             $table->timestamps();
 
-            // Foreign key constraint
-            $table->foreign('case_type_id')->references('id')->on('case_types')->onDelete('cascade');
+            // FK Constraints
+            $table->foreign('case_type_id')
+                ->references('id')->on('case_types')
+                ->onDelete('cascade');
+
+            $table->foreign('court_id')
+                ->references('id')->on('courts')
+                ->onDelete('set null');   // If court deleted, case stays (recommended)
         });
+
     }
 
     /**

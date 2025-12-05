@@ -36,6 +36,13 @@ class JudgeController extends Controller
         return view('admin.judges.index');
     }
 
+    public function getByCourt($courtId)
+    {
+        $judges = Judge::where('court_id', $courtId)->get(['id', 'name']);
+
+        return response()->json($judges);
+    }
+
     public function create()
     {
         $courts = Court::all();
@@ -67,12 +74,14 @@ class JudgeController extends Controller
         ]);
 
         Judge::create($request->all());
+
         return redirect()->route('admin.judges.index')->with('success', 'Judge added successfully.');
     }
 
     public function edit(Judge $judge)
     {
         $courts = Court::all();
+
         return view('admin.judges.edit', compact('judge', 'courts'));
     }
 
@@ -92,6 +101,6 @@ class JudgeController extends Controller
     {
         $judge->delete();
 
-         return view('admin.judges.index')->with('success', 'Judge Deleted successfully.');
+        return view('admin.judges.index')->with('success', 'Judge Deleted successfully.');
     }
 }

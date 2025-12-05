@@ -10,7 +10,6 @@
                     {{-- <th>#</th> --}}
                     <th>Party Name</th>
                     <th>Party Type</th>
-                    <th>Case ID</th>
                     <th>Case Title</th>
                     <th>Action</th>
                 </tr>
@@ -32,7 +31,7 @@
                     // { data: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'party_name', orderable: true, searchable: true },
                     { data: 'party_type', orderable: true, searchable: true },
-                    { data: 'case_id', orderable: true, searchable: false },
+                    
                     { data: 'case_title', orderable: true, searchable: true},
                     { data: 'action', orderable: false, searchable: false },
                 ]
