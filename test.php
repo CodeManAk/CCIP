@@ -37,13 +37,17 @@ Day-3 (CCIP)
 
 perfectly running with court and judges
 
-Day 4
-km: 
+Day 4 (CCIP)
 1. client login and registration done
 2. client dashboard basic done
 3. client can view all cases with case case-type
 4. client can see all avilable court with judge detail DONE
 5. client can view hearings of case
+
+admin
+-modify judge and court tables logic
+-make all tables to datatable
+
 
 
 pending tasks:
