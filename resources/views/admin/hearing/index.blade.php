@@ -1,65 +1,66 @@
 @extends('layouts.admin')
 
 @section('content')
-<div class="container">
+    <div class="container">
 
-    <div class="d-flex justify-content-between mb-3">
-        <h2>Hearing List</h2>
-        
+        <div class="d-flex justify-content-between mb-3">
+            <h2>Hearing List</h2>
+
+        </div>
+
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
+        <table class="table table-bordered" id="hearingTable">
+            <thead class="bg-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Case Title</th>
+                    <th>Is Next</th>
+                    <th>Hearing Date</th>
+                    <th>Hearing Notes</th>
+                    <th width="180px">Actions</th>
+                </tr>
+            </thead>
+        </table>
+
     </div>
-
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    <table class="table table-bordered" id="hearingTable">
-        <thead class="bg-light">
-            <tr>
-                <th>ID</th>
-                <th>Case Title</th>
-                <th>Is Next</th>
-                <th>Hearing Date</th>
-                <th>Hearing Notes</th>
-                <th width="180px">Actions</th>
-            </tr>
-        </thead>
-    </table>
-
-</div>
 @endsection
 
 @section('scripts')
-<script>
-$(function() {
+    <script>
+        
+            $(document).ready(function () {
 
-    $('#hearingTable').DataTable({
-        processing: true,
-        serverSide: true,
-        ajax: "{{ route('admin.hearing.index') }}",
-        columns: [
-            { data: 'id', name: 'id', orderable: true, searchable: false  },
-            { data: 'title', name: 'title', orderable: true, searchable: true  },
-            { data: 'is_next', name: 'is_next', orderable: true, searchable: false  },
-            { data: 'hearing_date', name: 'hearing_date', orderable: true, searchable: true  },
-            { data: 'notes', name: 'notes', orderable: false, searchable: true  },
-            { data: 'action', name: 'action', orderable: false, searchable: false },
-        ]
-    });
+                $('#hearingTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('admin.hearing.index') }}",
+                    columns: [
+                        { data: 'id', name: 'id', orderable: true, searchable: true },
+                        { data: 'title', name: 'title', orderable: true, searchable: true },
+                        { data: 'is_next', name: 'is_next', orderable: true, searchable: false },
+                        { data: 'hearing_date', name: 'hearing_date', orderable: true, searchable: true },
+                        { data: 'notes', name: 'notes', orderable: false, searchable: true },
+                        { data: 'action', name: 'action', orderable: false, searchable: false },
+                    ]
+                });
+            });
 
-});
-
-// delete function
-function deleteJudge(id) {
-    if (confirm("Are you sure?")) {
-        $.ajax({
-            url: "/admin/hearing/" + id,
-            type: "DELETE",
-            data: {_token: "{{ csrf_token() }}"},
-            success: function() {
-                $('#judgeTable').DataTable().ajax.reload();
+        
+        // delete function
+        function deleteJudge(id) {
+            if (confirm("Are you sure?")) {
+                $.ajax({
+                    url: "/admin/hearing/" + id,
+                    type: "DELETE",
+                    data: { _token: "{{ csrf_token() }}" },
+                    success: function () {
+                        $('#judgeTable').DataTable().ajax.reload();
+                    }
+                });
             }
-        });
-    }
-}
-</script>
+        }
+    </script>
 @endsection

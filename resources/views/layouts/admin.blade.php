@@ -158,8 +158,22 @@
 
         <!-- HEADER BAR -->
         <div class="header">
+<<<<<<< Updated upstream
             <i id="toggle" class="bi bi-list" style="cursor:pointer; font-size:23px;"></i>
             <strong>Administrator</strong>
+=======
+            <i style="font-size:24px; cursor:pointer;" class="bi bi-list" id="toggle"></i>
+
+            {{-- <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input type="text" class="form-control" placeholder="Search...">
+            </div> --}}
+
+            {{-- <div class="d-flex align-items-center gap-2">
+                
+                <span>Admin</span>
+            </div> --}}
+>>>>>>> Stashed changes
         </div>
 
         <div class="content-area p-4">

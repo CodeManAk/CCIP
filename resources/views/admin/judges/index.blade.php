@@ -29,7 +29,7 @@
 
 @section('scripts')
 <script>
-$(function() {
+$(document).ready(function() {
 
     $('#judgeTable').DataTable({
         processing: true,

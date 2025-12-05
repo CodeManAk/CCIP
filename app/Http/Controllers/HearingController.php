@@ -104,66 +104,93 @@ class HearingController extends Controller
     // ////////////////////////
 
     public function index(Request $request)
-{
-    if ($request->ajax()) {
+    {
+        if ($request->ajax()) {
 
-        $hearing = Hearing::with('case')->select('hearings.*');
+            $hearing = Hearing::with('case')->select('hearings.*');
 
-        return datatables()->of($hearing)
-            ->addColumn('title', function ($row) {
-                return $row->case->title ?? '-';
-            })
-            ->addColumn('is_next', function ($row) {
-                return $row->is_next ? '<span class="badge bg-success">Next Hearing</span>' 
-                                     : '<span class="badge bg-secondary">Past</span>';
-            })
-            ->addColumn('action', function ($row) {
-                return '
-                    <a href="' . route('admin.hearing.edit', $row->id) . '" 
-                        class="btn btn-warning btn-sm">Edit</a>
+            return datatables()->of($hearing)
 
-                    <button onclick="deleteHearing(' . $row->id . ')" 
-                        class="btn btn-danger btn-sm">Delete</button>
-                ';
-            })
-            ->rawColumns(['is_next', 'action'])
-            ->make(true);
+                ->addColumn('title', function ($row) {
+                    return $row->case->title ?? '-';
+                })
+
+                ->filterColumn('title', function ($query, $keyword) {
+                    $query->whereHas('case', function ($q) use ($keyword) {
+                        $q->where('title', 'LIKE', "%$keyword%");
+                    });
+                })
+
+                ->orderColumn('title', function ($query, $order) {
+                    $query->join('cases', 'cases.id', '=', 'hearings.case_id')
+                        ->orderBy('cases.title', $order);
+                })
+
+                ->addColumn('is_next', function ($row) {
+                    return $row->is_next
+                        ? '<span class="badge bg-success">Next Hearing</span>'
+                        : '<span class="badge bg-secondary">Past</span>';
+                })
+
+                ->filterColumn('is_next', function ($query, $keyword) {
+                    $keyword = strtolower($keyword);
+                    if (str_contains($keyword, 'next')) {
+                        $query->where('is_next', 1);
+                    } elseif (str_contains($keyword, 'past')) {
+                        $query->where('is_next', 0);
+                    }
+                })
+
+                ->orderColumn('is_next', function ($query, $order) {
+                    $query->orderBy('is_next', $order);
+                })
+
+                ->addColumn('action', function ($row) {
+                    return '
+                <a href="'.route('admin.hearing.edit', $row->id).'" 
+                    class="btn btn-warning btn-sm">Edit</a>
+
+                <button onclick="deleteHearing('.$row->id.')" 
+                    class="btn btn-danger btn-sm">Delete</button>';
+                })
+
+                ->rawColumns(['is_next', 'action'])
+                ->make(true);
+        }
+
+        return view('admin.hearing.index');
     }
 
-    return view('admin.hearing.index');
-}
     public function show(Hearing $hearing) {}
 
     public function edit($id)
-{
-    $hearing = Hearing::findOrFail($id);
-    $cases = Cases::all(); 
+    {
+        $hearing = Hearing::findOrFail($id);
+        $cases = Cases::all();
 
-    return view('admin.hearing.edit', compact('hearing', 'cases'));
-}
-public function update(Request $request, $id)
-{
-    $request->validate([
-        'case_id' => 'required|exists:cases,id',
-        'hearing_date' => 'required|date',
-        'is_next' => 'required|boolean',
-        'notes' => 'nullable|string'
-    ]);
+        return view('admin.hearing.edit', compact('hearing', 'cases'));
+    }
 
-    $hearing = Hearing::findOrFail($id);
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'case_id' => 'required|exists:cases,id',
+            'hearing_date' => 'required|date',
+            'is_next' => 'required|boolean',
+            'notes' => 'nullable|string',
+        ]);
 
-    $hearing->update([
-        'case_id' => $request->case_id,
-        'hearing_date' => $request->hearing_date,
-        'is_next' => $request->is_next,
-        'notes' => $request->notes
-    ]);
+        $hearing = Hearing::findOrFail($id);
 
-    return redirect()->route('admin.hearing.index')
-                     ->with('success', 'Hearing updated successfully!');
-}
+        $hearing->update([
+            'case_id' => $request->case_id,
+            'hearing_date' => $request->hearing_date,
+            'is_next' => $request->is_next,
+            'notes' => $request->notes,
+        ]);
 
-
+        return redirect()->route('admin.hearing.index')->with('success', 'Hearing updated successfully!');
+    }
 
     public function destroy($id)
     {
