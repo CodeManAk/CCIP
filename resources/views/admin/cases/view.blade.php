@@ -1,4 +1,3 @@
-<div>
 
     @extends('layouts.admin')
 
@@ -279,4 +278,3 @@
         </script>
     @endsection
 
-</div>

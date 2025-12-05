@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
+<div class="container">
 <a href="{{ url('admin/dashboard') }}" class="btn btn-secondary mb-5">Back</a>
 
 <h1>Cases</h1>
@@ -25,7 +26,7 @@
         </tr>
     </thead>
 </table>
-
+</div>
 @endsection
 
 @section('scripts')

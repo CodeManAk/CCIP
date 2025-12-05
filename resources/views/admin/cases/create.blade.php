@@ -1,7 +1,8 @@
-<div>
+
     @extends('layouts.admin')
 
     @section('content')
+    <div class="container col-md-3">
         <h1>Add New Case</h1>
 
         @if ($errors->any())
@@ -83,6 +84,6 @@
             <button type="submit" class="btn btn-primary">Add Case</button>
             <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary">Cancel</a>
         </form>
+        </div>
     @endsection
 
-</div>

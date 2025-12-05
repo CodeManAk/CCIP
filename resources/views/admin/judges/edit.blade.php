@@ -1,4 +1,4 @@
-<div>
+
 @extends('layouts.admin')
 
 @section('content')
@@ -39,4 +39,3 @@
     </form>
 </div>
 @endsection
-</div>

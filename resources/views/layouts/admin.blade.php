@@ -94,6 +94,10 @@
             align-items: center;
         }
 
+        .dt-input{
+            margin-right: 10px;
+        }
+
         /* CARD STYLE */
         .card-dashboard {
             padding: 25px;
