@@ -6613,9 +6613,14 @@
         {
             "name": "yajra/laravel-datatables",
             "version": "v12.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yajra/datatables.git",
+                "reference": "ac036600203f31847e617dea73186670d2edbf8d"
+            },
             "dist": {
                 "type": "zip",
-                "url": "https://mirrors.tencent.com/repository/composer/yajra/laravel-datatables/v12.0.0/yajra-laravel-datatables-v12.0.0.zip",
+                "url": "https://api.github.com/repos/yajra/datatables/zipball/ac036600203f31847e617dea73186670d2edbf8d",
                 "reference": "ac036600203f31847e617dea73186670d2edbf8d",
                 "shasum": ""
             },
@@ -6642,6 +6647,7 @@
                     "dev-master": "12.x-dev"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6661,6 +6667,12 @@
                 "issues": "https://github.com/yajra/datatables/issues",
                 "source": "https://github.com/yajra/datatables/tree/v12.0.0"
             },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/yajra",
+                    "type": "github"
+                }
+            ],
             "time": "2025-02-26T13:04:07+00:00"
         },
         {
