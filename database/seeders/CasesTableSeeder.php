@@ -21,7 +21,7 @@ class CasesTableSeeder extends Seeder
                 'year' => 2025,
                 'filing_date' => $faker->date('Y-m-d'),
                 'status' => $faker->randomElement(['pending', 'disposed']),
-                'isPublic' => 1,
+                'isPublic' => $faker->randomElement(['on', 'off']),
                 'description' => $faker->sentence(10),
                 'created_at' => now(),
                 'updated_at' => now(),

@@ -69,7 +69,8 @@ class CaseController extends Controller
      *  STORE
      * ------------------------------------------------------------ */
     public function store(Request $request)
-    {
+    {   
+        // dd($request->all());
         $request->validate([
             'case_number' => 'required|unique:cases,case_number',
             'title' => 'required|string|max:255',
@@ -77,7 +78,7 @@ class CaseController extends Controller
             'year' => 'required|integer',
             'filing_date' => 'required|date',
             'status' => 'required|in:pending,disposed',
-            'isPublic' => 'required|boolean',
+            'isPublic' => 'required|in:on,off',
             'description' => 'nullable|string',
 
             'court_id' => 'required|exists:courts,id',
@@ -133,9 +134,8 @@ class CaseController extends Controller
             'year' => 'required|integer',
             'filing_date' => 'required|date',
             'status' => 'required|in:pending,disposed',
-            'isPublic' => 'required|boolean',
+            'isPublic' => 'required|in:on,off',
             'description' => 'nullable|string',
-
             'court_id' => 'required|exists:courts,id',
             'judge_ids' => 'required|array',
         ]);
