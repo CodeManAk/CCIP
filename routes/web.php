@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CaseTypeController;
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\Admin\JudgeController;
 use App\Http\Controllers\Admin\JudgmentController;
+use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\CasePartyController;
@@ -28,9 +29,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Admin Login Routes
-Route::get('/admin/login', [AdminLoginController::class, 'loginPage'])->name('loginPage');
-Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
+// Admin Login
+Route::get('admin/login', [AdminAuthController::class, 'loginForm'])->name('admin.login');
+Route::post('admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
 
 /*
 |--------------------------------------------------------------------------
@@ -46,7 +47,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('logout', function () {
         session()->forget('admin_token');
 
-        return redirect()->route('loginPage')->with('success', 'Logged out successfully');
+        return redirect()->route('admin.login')->with('success', 'Logged out successfully');
     })->name('logout');
 
     // Admin Management
@@ -158,3 +159,11 @@ Route::prefix('client')->name('client.')->group(function () {
     });
 
 });
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
