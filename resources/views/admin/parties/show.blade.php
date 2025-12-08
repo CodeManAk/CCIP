@@ -1,9 +1,9 @@
 @extends('layouts.admin')
 
 @section('content')
-
 <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary mb-3">⬅ Back</a>
-
+<div class="container col-md-6">
+//party
 {{-- CASE DETAILS --}}
 <div class="card shadow border-0 mb-4">
     <div class="card-header bg-dark text-white">
@@ -120,4 +120,5 @@
     </div>
 </div>
 
+</div>
 @endsection
