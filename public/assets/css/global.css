@@ -1,16 +1,137 @@
-body {
-    font-family: 'Inter', sans-serif;
+/* -------------------------
+   GLOBAL DASHBOARD UI STYLE
+---------------------------- */
+
+/* NAVBAR */
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 25px;
 }
-.overlay {
-    background: rgba(0,0,0,0.45);
-    position: fixed;
+
+.dashboard-nav .logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0d6efd;
+}
+
+.dashboard-nav .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+}
+
+.dashboard-nav .nav-links a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #222;
+    transition: .3s;
+}
+
+.dashboard-nav .nav-links a:hover {
+    color: #0d6efd;
+}
+
+/* SEARCH BOX */
+.search-box-container {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 25px;
+    justify-content: center;
+}
+
+.master-dropdown, .master-input {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    width: 240px;
+    background: #fff;
+}
+
+.search-btn {
+    background: #0d6efd;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.search-btn:hover {
+    background: #084dbf;
+}
+
+/* HERO IMAGE SECTION */
+.hero-banner {
+    position: relative;
+    height: 270px;
+    background: url('/assets/images/client-panel.jpg') center/cover no-repeat;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.hero-banner .overlay {
+    position: absolute;
     inset: 0;
-    z-index: 0;
+    background: rgba(0,0,0,0.50);
+    border-radius: 20px;
 }
-.fade-in {
-    animation: fadeIn .4s ease-in-out;
+
+.hero-content {
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
 }
-@keyframes fadeIn {
-    from { opacity:0; transform: translateY(10px); }
-    to { opacity:1; transform: translateY(0); }
+
+.hero-title {
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-tagline {
+    font-size: 18px;
+    opacity: .9;
+    margin-top: 8px;
+}
+
+/* WELCOME CARD */
+.welcome-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0px 12px 32px rgba(0,0,0,0.06);
+}
+
+/* BUTTONS FIX */
+.btn-lg {
+    padding: 12px 22px !important;
+}
+
+/* RESPONSIVENESS */
+@media(max-width: 768px) {
+    .dashboard-nav {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 42px;
+    }
 }
