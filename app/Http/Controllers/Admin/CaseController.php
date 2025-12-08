@@ -65,19 +65,6 @@ class CaseController extends Controller
         return view('admin.cases.create', compact('caseTypes', 'courts'));
     }
 
-    //show added by km
-    public function show($id)
-{
-    try {
-        $id = Crypt::decrypt($id);
-    } catch (\Exception $e) {
-        // ID is already normal integer, so ignore decrypt
-    }
-
-    $case = Cases::with(['caseType','judges.court','parties','hearings'])->findOrFail($id);
-
-    return view('admin.cases.show', compact('case'));
-}
 
 
 

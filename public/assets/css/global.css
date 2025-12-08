@@ -1,0 +1,16 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+.overlay {
+    background: rgba(0,0,0,0.45);
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+.fade-in {
+    animation: fadeIn .4s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(10px); }
+    to { opacity:1; transform: translateY(0); }
+}

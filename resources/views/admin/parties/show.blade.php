@@ -1,15 +1,27 @@
 @extends('layouts.admin')
 
 @section('content')
-
 <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary mb-3">⬅ Back</a>
+<div class="container col-md-6">
+
+{{-- PARTY DETAILS --}}
+<div class="card shadow border-0 mb-4">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0">Party Details</h4>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Party Name:</strong> {{ $party->party_name }}</li>
+            <li class="list-group-item"><strong>Party Type:</strong> {{ ucfirst($party->party_type) }}</li>
+        </ul>
+    </div>
+</div>
 
 {{-- CASE DETAILS --}}
 <div class="card shadow border-0 mb-4">
     <div class="card-header bg-dark text-white">
         <h4 class="mb-0">Case Details</h4>
     </div>
-
     <div class="card-body">
         <ul class="list-group">
             <li class="list-group-item"><strong>Case Number:</strong> {{ $party->case->case_number }}</li>
@@ -99,9 +111,9 @@
                 </tr>
             </thead>
 
-            <tbody>
-                @forelse($party->case->hearings as $hearing)
-                    <tr>
+            <tbody id="hearingTable">
+                @foreach($party->case->hearings as $index => $hearing)
+                    <tr class="hearing-row {{ $index > 0 ? 'd-none extra-hearing' : '' }}">
                         <td>{{ $hearing->hearing_date }}</td>
                         <td>{{ $hearing->notes }}</td>
                         <td>
@@ -110,14 +122,45 @@
                             </span>
                         </td>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="3" class="text-center text-muted">No hearings recorded</td>
-                    </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
+
+        @if($party->case->hearings->count() > 1)
+        <div class="text-center mt-3">
+            <button id="toggleHearings" class="btn btn-outline-primary btn-sm">
+                Show More Hearings
+            </button>
+        </div>
+        @endif
+
     </div>
 </div>
 
+</div>
+
+@endsection
+
+@section('scripts')
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+    let expanded = false;
+
+    $("#toggleHearings").click(function () {
+
+        if (!expanded) {
+            $(".extra-hearing").removeClass("d-none").slideDown(300);
+            $(this).text("Show Less Hearings");
+        } else {
+            $(".extra-hearing").slideUp(300, function () {
+                $(this).addClass("d-none");
+            });
+            $(this).text("Show More Hearings");
+        }
+
+        expanded = !expanded;
+    });
+});
+</script>
 @endsection
