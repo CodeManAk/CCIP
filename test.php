@@ -62,8 +62,21 @@ Day-6 (CCIP)
 2. add edit button and delete button in case details 
 3. is_public change by switch button in cases table
 4. solve year and date 
+5. client fatch all cases in normal table
 6. assign judges to cases
 
+-learn Laravel from youtube 
+CRUD 
+Validations
+Form Request
+File Storage (Upload a file)
+Introduction to Relationships
+One to one relationship
+one to many relationship
+Many to many relationship
+Has one through
+Has many through
+Polymorphic relationship
 
 
 
