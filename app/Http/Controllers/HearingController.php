@@ -145,6 +145,11 @@ class HearingController extends Controller
                     $query->orderBy('is_next', $order);
                 })
 
+                ->addColumn('notes', function ($row) {
+                    return '<a href="javascript:void(0);" id="description" data-id="'. $row->id. '"><i class="bi bi-chat-left-dots"></i></a>';
+                })
+                
+
                 ->addColumn('action', function ($row) {
                     return '
                 <a href="'.route('admin.hearing.edit', Crypt::encrypt($row->id)).'" 
@@ -153,8 +158,7 @@ class HearingController extends Controller
                 <button onclick="deleteHearing('.$row->id.')" 
                     class="btn btn-danger btn-sm">Delete</button>';
                 })
-
-                ->rawColumns(['is_next', 'action'])
+                ->rawColumns(['notes', 'is_next', 'action'])
                 ->make(true);
         }
 
@@ -165,7 +169,7 @@ class HearingController extends Controller
 
     public function edit($id)
     {
-        $id=Crypt::decrypt($id);
+        $id = Crypt::decrypt($id);
         $hearing = Hearing::findOrFail($id);
         $cases = Cases::all();
 
@@ -198,5 +202,30 @@ class HearingController extends Controller
         Hearing::find($id)->delete();
 
         return redirect()->route('admin.hearing.index')->with('success', 'Hearing deleted successfully.');
+    }
+
+    public function getDescription(Request $request)
+    {
+        $hearingId = $request->input('id');
+        if (isset($hearingId) && ! empty($hearingId)) {
+            $hearing = Hearing::find($hearingId);
+            if ($hearing) {
+                return response()->json([
+                    'staus' => 'success',
+                    'data' => $hearing
+                ]);
+            } else {
+                return response()->json([
+                    'staus' => 'error',
+                    'notes' => 'No notes found.'
+                ]);
+            }
+        } else {
+            return response()->json([
+                'staus' => 'error',
+                'notes' => 'Invalid hearing ID.'
+            ]);
+        }
+
     }
 }

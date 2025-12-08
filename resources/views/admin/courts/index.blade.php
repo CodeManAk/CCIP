@@ -14,7 +14,7 @@
                 <th>Type</th>
                 <th>Location</th>
                 <th>Judges</th>
-                <th>Actions</th>
+                <th width="150">Actions</th>
             </tr>
         </thead>
     </table>
