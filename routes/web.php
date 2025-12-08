@@ -30,8 +30,8 @@ Route::get('/', function () {
 });
 
 // Admin Login
-// Route::get('admin/login', [AdminAuthController::class, 'loginForm'])->name('admin.login');
-// Route::post('admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+Route::get('admin/login', [AdminLoginController::class, 'loginForm'])->name('admin.login');
+Route::post('admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
 
 /*
 |--------------------------------------------------------------------------
