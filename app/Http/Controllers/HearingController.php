@@ -147,7 +147,7 @@ class HearingController extends Controller
 
                 ->addColumn('action', function ($row) {
                     return '
-                <a href="'.route('admin.hearing.edit', $row->id).'" 
+                <a href="'.route('admin.hearing.edit', Crypt::encrypt($row->id)).'" 
                     class="btn btn-warning btn-sm">Edit</a>
 
                 <button onclick="deleteHearing('.$row->id.')" 
@@ -165,6 +165,7 @@ class HearingController extends Controller
 
     public function edit($id)
     {
+        $id=Crypt::decrypt($id);
         $hearing = Hearing::findOrFail($id);
         $cases = Cases::all();
 
