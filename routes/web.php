@@ -30,8 +30,8 @@ Route::get('/', function () {
 });
 
 // Admin Login
-Route::get('admin/login', [AdminAuthController::class, 'loginForm'])->name('admin.login');
-Route::post('admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+// Route::get('admin/login', [AdminAuthController::class, 'loginForm'])->name('admin.login');
+// Route::post('admin/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
 
 /*
 |--------------------------------------------------------------------------
@@ -135,9 +135,9 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
 Route::prefix('client')->name('client.')->group(function () {
 
-    // Public Routes
-    Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
-    Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
+    // // Public Routes
+    // Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
+    // Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
 
     // Registration Routes
     Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
