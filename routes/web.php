@@ -56,7 +56,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Case Management
     Route::get('cases/data', [CaseController::class, 'data'])
         ->name('cases.data');
-        Route::get('/get-judges/{courtId}', [JudgeController::class, 'getByCourt']);
+    Route::get('/get-judges/{courtId}', [JudgeController::class, 'getByCourt']);
 
     Route::resource('cases', CaseController::class);
 
@@ -65,15 +65,25 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
     // // store Parties for a case
 
+    // Add Party
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
+    // Update Party
+    Route::post('party/{id}/update', [CaseController::class, 'updateParty'])
+        ->name('admin.party.update');
+    // Delete Party
+    Route::delete('/cases/party/{party}', [CasePartyController::class, 'destroy'])
+    ->name('cases.parties.destroy');
+
+    // Fetch Party (AJAX for edit modal)
+    Route::get('party/{id}/get', [CaseController::class, 'getParty'])
+        ->name('admin.party.get');
 
     // hearing show and edit
     // hearing show and edit
     Route::get('hearing/index', [HearingController::class, 'index'])->name('hearing.index');
     Route::get('hearing/{id}/edit', [HearingController::class, 'edit'])->name('hearing.edit');
     Route::post('hearing/show', [HearingController::class, 'show'])->name('hearing.show');
-    Route::put('/hearing/{id}',[HearingController::class, 'update'])->name('hearing.update');
-
+    Route::put('/hearing/{id}', [HearingController::class, 'update'])->name('hearing.update');
 
     // Hearings for a case
     // Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');

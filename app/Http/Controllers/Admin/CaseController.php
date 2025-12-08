@@ -69,7 +69,7 @@ class CaseController extends Controller
      *  STORE
      * ------------------------------------------------------------ */
     public function store(Request $request)
-    {   
+    {
         // dd($request->all());
         $request->validate([
             'case_number' => 'required|unique:cases,case_number',
@@ -186,4 +186,36 @@ class CaseController extends Controller
     {
         return Judge::where('court_id', $courtId)->get();
     }
+
+    public function getParty($id)
+    {
+        return Party::findOrFail($id);
+    }
+
+    public function updateParty(Request $request, $id)
+    {
+        $request->validate([
+            'party_name' => 'required|string|max:255',
+            'party_type' => 'required|string',
+        ]);
+
+        Party::where('id', $id)->update([
+            'party_name' => $request->party_name,
+            'party_type' => $request->party_type,
+        ]);
+
+        return back()->with('success', 'Party updated successfully.');
+    }
+
+    public function destroy( $party_id)
+{
+    // Delete only if the party belongs to this case
+    $party = Party::where('id', $party_id)
+                  ->firstOrFail();
+
+    $party->delete();
+
+    return redirect()->back()->with('success', 'Party deleted successfully');
+}
+
 }

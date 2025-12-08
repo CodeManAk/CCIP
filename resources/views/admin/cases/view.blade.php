@@ -11,30 +11,30 @@
     @if(session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>
     @endif
-
-    <table class="table table-bordered">
-        <tr>
-            <th>ID</th>
-            <td>{{ $case->id }}</td>
-        </tr>
-        <tr>
-            <th>Case Title</th>
-            <td>{{ $case->title }}</td>
-        </tr>
-        <tr>
-            <th>Description</th>
-            <td>{{ $case->description }}</td>
-        </tr>
-        <tr>
-            <th>Status</th>
-            <td>{{ $case->status }}</td>
-        </tr>
-        <tr>
-            <th>Created At</th>
-            <td>{{ $case->created_at }}</td>
-        </tr>
-    </table>
-
+    <div class="container col-md-8 ms-0">
+        <table class="table table-bordered ">
+            <tr>
+                <th width="200">ID</th>
+                <td>{{ $case->id }}</td>
+            </tr>
+            <tr>
+                <th width="200">Case Title</th>
+                <td>{{ $case->title }}</td>
+            </tr>
+            <tr>
+                <th width="200">Description</th>
+                <td>{{ $case->description }}</td>
+            </tr>
+            <tr>
+                <th width="200">Status</th>
+                <td>{{ $case->status }}</td>
+            </tr>
+            <tr>
+                <th width="200">Created At</th>
+                <td>{{ $case->created_at }}</td>
+            </tr>
+        </table>
+    </div>
     <div>
         <h4>Court & Judges</h4>
 
@@ -82,7 +82,7 @@
 
                     @foreach ($parties as $type => $items)
                         <tr>
-                            <th colspan="2" class="bg-dark text-white text-center pt-3">
+                            <th colspan="3" class="bg-dark text-white text-center pt-3">
                                 {{ strtoupper($type) }}
                             </th>
                         </tr>
@@ -91,6 +91,25 @@
                             <tr>
                                 <td width="200"><b>Name</b></td>
                                 <td>{{ $p->party_name }}</td>
+                                <td width="200">
+                                    <center>
+                                        <button class="btn btn-outline-warning btn-sm edit-party-btn" data-id="{{ $p->id }}">
+                                            Edit
+                                        </button>
+
+                                        <form
+                                            action="{{ route('admin.cases.parties.destroy', [ 'party' => $p->id]) }}"
+                                            method="POST" onsubmit="return confirm('Are you sure you want to delete this party?');">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button class="btn btn-outline-danger btn-sm hearing-btn text-black" type="submit">
+                                                delete
+                                            </button>
+                                        </form>
+
+                                    </center>
+                                </td>
                             </tr>
                         @empty
                             <tr>
@@ -150,6 +169,39 @@
     </div>
 
     {{-- MODALS (UNCHANGED) --}}
+    <div class="modal fade" id="editPartyModal">
+        <div class="modal-dialog">
+            <form method="POST" id="editPartyForm">
+                @csrf
+                <div class="modal-content">
+
+                    <div class="modal-header bg-warning">
+                        <h5 class="modal-title">Edit Party</h5>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="edit_party_id">
+
+                        <label>Name</label>
+                        <input type="text" class="form-control" name="party_name" id="edit_party_name">
+
+                        <label class="mt-3">Type</label>
+                        <select name="party_type" id="edit_party_type" class="form-control">
+                            <option value="petitioner">Petitioner</option>
+                            <option value="respondent">Respondent</option>
+                        </select>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-success" type="submit">Update</button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
 
     <div class="modal fade " id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
