@@ -82,7 +82,7 @@
 
                     @foreach ($parties as $type => $items)
                         <tr>
-                            <th colspan="3" class="bg-dark text-white text-center pt-3">
+                            <th colspan="4" class="bg-dark text-white text-center pt-3">
                                 {{ strtoupper($type) }}
                             </th>
                         </tr>
@@ -91,24 +91,24 @@
                             <tr>
                                 <td width="200"><b>Name</b></td>
                                 <td>{{ $p->party_name }}</td>
-                                <td width="200">
-                                    <center>
-                                        <button class="btn btn-outline-warning btn-sm edit-party-btn" data-id="{{ $p->id }}">
-                                            Edit
+                                <td width="50">
+
+                                    <button class="btn btn-outline-warning btn-sm edit-party-btn" data-id="{{ $p->id }}">
+                                        Edit
+                                    </button>
+                                </td>
+                                <td width="50">
+                                    <form action="{{ route('admin.cases.parties.destroy', ['party' => $p->id]) }}" method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this party?');">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button class="btn btn-outline-danger btn-sm hearing-btn text-black" type="submit">
+                                            delete
                                         </button>
+                                    </form>
 
-                                        <form
-                                            action="{{ route('admin.cases.parties.destroy', [ 'party' => $p->id]) }}"
-                                            method="POST" onsubmit="return confirm('Are you sure you want to delete this party?');">
-                                            @csrf
-                                            @method('DELETE')
 
-                                            <button class="btn btn-outline-danger btn-sm hearing-btn text-black" type="submit">
-                                                delete
-                                            </button>
-                                        </form>
-
-                                    </center>
                                 </td>
                             </tr>
                         @empty
@@ -326,6 +326,33 @@
 @endsection
 
 @section('scripts')
+    <script>
+        document.querySelectorAll('.edit-party-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+
+                let id = this.getAttribute('data-id');
+
+                // Fetch party details
+                fetch('/admin/party/' + id + '/get')
+                    .then(res => res.json())
+                    .then(data => {
+
+                        // Fill form
+                        document.getElementById('edit_party_id').value = data.id;
+                        document.getElementById('edit_party_name').value = data.party_name;
+                        document.getElementById('edit_party_type').value = data.party_type;
+
+                        // Set form action
+                        document.getElementById('editPartyForm').action =
+                            '/admin/party/' + data.id + '/update';
+
+                        // Open modal
+                        new bootstrap.Modal(document.getElementById('editPartyModal')).show();
+                    });
+            });
+        });
+    </script>
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const buttons = document.querySelectorAll(".hearing-btn");

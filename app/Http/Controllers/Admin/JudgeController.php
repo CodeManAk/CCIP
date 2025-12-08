@@ -7,6 +7,7 @@ use App\Models\Court;
 use App\Models\CourtJudge;
 use App\Models\Judge;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 class JudgeController extends Controller
 {
@@ -22,7 +23,7 @@ class JudgeController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     return '
-                    <a href="'.route('admin.judges.edit', $row->id).'" 
+                    <a href="'.route('admin.judges.edit', Crypt::encrypt($row->id)).'" 
                         class="btn btn-warning btn-sm">Edit</a>
 
                     <button onclick="deleteJudge('.$row->id.')" 
@@ -78,8 +79,10 @@ class JudgeController extends Controller
         return redirect()->route('admin.judges.index')->with('success', 'Judge added successfully.');
     }
 
-    public function edit(Judge $judge)
+    public function edit($id)
     {
+        $id=Crypt::decrypt($id);
+        $judge = Judge::findOrFail($id);
         $courts = Court::all();
 
         return view('admin.judges.edit', compact('judge', 'courts'));

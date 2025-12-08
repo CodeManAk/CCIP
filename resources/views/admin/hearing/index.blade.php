@@ -17,7 +17,7 @@
                 <tr>
                     {{-- <th>ID</th> --}}
                     <th>Case Title</th>
-                    <th>Is Next</th>
+                    <th width="120">Is Next</th>
                     <th>Hearing Date</th>
                     <th>Hearing Notes</th>
                     <th width="180px">Actions</th>
