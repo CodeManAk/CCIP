@@ -63,6 +63,10 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('case/view/{id}', [CaseController::class, 'viewCase'])
         ->name('case.view');
 
+    //added by km
+    Route::get('/cases/{id}', [CaseController::class, 'show'])->name('admin.cases.show');
+
+
     // // store Parties for a case
 
     // Add Party

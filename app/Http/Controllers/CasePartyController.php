@@ -73,10 +73,9 @@ class CasePartyController extends Controller
             ->make(true);
     }
 
-    public function show($id)
-    {
-        $party = Party::with('case')->findOrFail($id);
-
-        return view('admin.parties.show', compact('party'));
-    }
+public function show($id)
+{
+    $party = Party::with('case')->findOrFail($id);
+    return view('admin.parties.show', compact('party'));
+}
 }
