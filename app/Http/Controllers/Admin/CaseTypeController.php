@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\CaseType;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Yajra\DataTables\DataTables;
 
 class CaseTypeController extends Controller
@@ -22,7 +23,7 @@ class CaseTypeController extends Controller
                 return date('Y-m-d', strtotime($row->created_at));
             })
             ->addColumn('actions', function ($row) {
-                $editUrl = route('admin.case-types.edit', $row->id);
+                $editUrl = route('admin.case-types.edit', Crypt::encrypt($row->id));
                 $deleteUrl = route('admin.case-types.destroy', $row->id);
 
                 return '
@@ -81,6 +82,7 @@ class CaseTypeController extends Controller
      */
     public function edit($id)
     {
+        $id = Crypt::decrypt($id);
         $caseType = CaseType::findOrFail($id);
         return view('admin.case_types.edit', compact('caseType'));
     }

@@ -33,7 +33,7 @@ class CaseController extends Controller
                     <a href="'.route('admin.case.view', Crypt::encrypt($row->id)).'"
                         class="btn btn-info btn-sm">View</a>
 
-                    <a href="'.route('admin.cases.edit', $row->id).'"
+                    <a href="'.route('admin.cases.edit', Crypt::encrypt($row->id)).'"
                         class="btn btn-warning btn-sm">Edit</a>
                 ';
             })
@@ -104,6 +104,7 @@ class CaseController extends Controller
      * ------------------------------------------------------------ */
     public function edit($id)
     {
+        $id = Crypt::decrypt($id);
         $case = Cases::findOrFail($id);
         $caseTypes = CaseType::all();
         $courts = Court::all();
