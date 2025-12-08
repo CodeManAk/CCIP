@@ -88,7 +88,8 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('hearing/{id}/edit', [HearingController::class, 'edit'])->name('hearing.edit');
     Route::post('hearing/show', [HearingController::class, 'show'])->name('hearing.show');
     Route::put('/hearing/{id}', [HearingController::class, 'update'])->name('hearing.update');
-
+    Route::post('hearing/description', [HearingController::class, 'getDescription'])->name('hearing.description');
+    
     // Hearings for a case
     // Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
     Route::post('/hearing/old/{id}', [HearingController::class, 'storeOld'])

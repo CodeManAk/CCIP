@@ -57,11 +57,19 @@ Day-5 (CCIP)
 7. add court&judges in cases
 
 
+Day-6 (CCIP)
+1. design improvement 
+2. add edit button and delete button in case details 
+3. is_public change by switch button in cases table
+4. solve year and date 
+6. assign judges to cases
+
+
+
+
 pending tasks:
 
 admin panel improvements:
-
-6. assign judges to cases
 7. add juggement in cases
 9. list out all judgements in judgements page
 
