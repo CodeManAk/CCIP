@@ -9,16 +9,17 @@ use Illuminate\Http\Request;
 
 class JudgmentController extends Controller
 {
-    public function index()
-    {
-        $judgments = Judgment::with('case')->latest()->get();
-        return view('admin.judgments.index', compact('judgments'));
-    }
+public function index()
+{
+    $judgments = Judgment::orderBy('created_at', 'desc')->get();
+    return view('admin.judgment.index', compact('judgments'));
+}
 
-    public function create()
+
+    public function create($id)
     {
-        $cases = CaseModel::all();
-        return view('admin.judgments.create', compact('cases'));
+        $case = CaseModel::findOrFail(decrypt($id));
+        return view('admin.judgment.create', compact('case','id'));
     }
 
     public function store(Request $request)
@@ -32,21 +33,21 @@ class JudgmentController extends Controller
 
         Judgment::create($request->all());
 
-        return redirect()->route('admin.judgments.index')
+        return redirect()->route('admin.judgment.index')
                          ->with('success', 'Judgment added successfully');
     }
 
     public function edit(Judgment $judgment)
     {
         $cases = CaseModel::all();
-        return view('admin.judgments.edit', compact('judgment','cases'));
+        return view('admin.judgment.edit', compact('judgment','cases'));
     }
 
     public function update(Request $request, Judgment $judgment)
     {
         $judgment->update($request->all());
 
-        return redirect()->route('admin.judgments.index')
+        return redirect()->route('admin.judgment.index')
                          ->with('success', 'Judgment updated');
     }
 

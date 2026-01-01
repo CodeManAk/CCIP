@@ -11,7 +11,7 @@ return new class extends Migration
      */
 public function up()
 {
-    Schema::create('judgments', function (Blueprint $table) {
+    Schema::create('judgment', function (Blueprint $table) {
         $table->id();
         $table->unsignedBigInteger('case_id');
         $table->date('judgment_date');
@@ -32,6 +32,6 @@ public function up()
      */
     public function down(): void
     {
-        Schema::dropIfExists('judgments');
+        Schema::dropIfExists('judgment');
     }
 };

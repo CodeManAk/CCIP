@@ -66,8 +66,8 @@
             Add Hearing & Notes
         </button>
 
-        <a href="{{ route('admin.case.judgement.create', Crypt::encrypt($case->id)) }}" class="btn btn-warning ">
-            Add Judgement
+        <a href="{{ route('admin.case.judgment.create',encrypt($cases->id)) }}" class="btn btn-primary ">
+            Add Judgment
         </a>
     </div>
 

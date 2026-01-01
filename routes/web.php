@@ -14,7 +14,6 @@ use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientLoginController;
 use App\Http\Controllers\Client\ClientRegisterController;
 use App\Http\Controllers\HearingController;
-use App\Http\Controllers\JudgementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -98,8 +97,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('/hearing/new/{id}', [HearingController::class, 'storeNew'])
         ->name('hearing.new');
 
-    // Judgments for a case
-    // Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
+
 
     // Case Types
     // DataTables AJAX (custom)
@@ -114,29 +112,32 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     // Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
     // Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
     // Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
+     
+    // Judgments for a case
+    // Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
+
 
     /*
     |--------------------------------------------------------------------------
     | Judgments (ADMIN – COMPLETE CRUD)
     |--------------------------------------------------------------------------
     */
-    Route::get('judgments', [JudgmentController::class, 'index'])
-        ->name('judgments.index');
+    Route::get('/judgment', [JudgmentController::class, 'index'])
+        ->name('judgment.index');
 
-    Route::get('cases/{case}/judgments/create', [JudgmentController::class, 'create'])
-        ->name('judgments.create');
+    Route::get('/case/{id}/judgment/create', [JudgmentController::class, 'create'])->name('admin.case.judgment.create');
 
-    Route::post('cases/{case}/judgments', [JudgmentController::class, 'store'])
-        ->name('judgments.store');
+    Route::post('/case/{id}/judgment', [JudgmentController::class, 'store'])
+        ->name('admin.case.judgment.store');
 
-    Route::get('judgments/{judgment}/edit', [JudgmentController::class, 'edit'])
-        ->name('judgments.edit');
+    Route::get('judgment/{judgment}/edit', [JudgmentController::class, 'edit'])
+        ->name('judgment.edit');
 
-    Route::put('judgments/{judgment}', [JudgmentController::class, 'update'])
-        ->name('judgments.update');
+    Route::put('/judgment/{judgment}', [JudgmentController::class, 'update'])
+        ->name('judgment.update');
 
-    Route::delete('judgments/{judgment}', [JudgmentController::class, 'destroy'])
-        ->name('judgments.destroy');
+    Route::delete('/judgment/{judgment}', [JudgmentController::class, 'destroy'])
+        ->name('judgment.destroy');
         
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
