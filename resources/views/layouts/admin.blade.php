@@ -133,9 +133,7 @@
             <i class="bi bi-calendar-event"></i><span>Hearings</span>
         </a>
         
-        <a href="{{ route('admin.judgments.index') }}" class="{{ request()->routeIs('admin.judgments.*') ? 'active' : '' }}">
-            <i class="bi bi-file-earmark-text"></i><span>Judgments</span>
-        </a>
+        <a href="#"><i class="bi bi-file-earmark-text"></i><span>Judgments</span></a>
         
         <a href="{{ route('admin.parties.index') }}" class="{{ request()->routeIs('admin.parties.*') ? 'active' : '' }}">
             <i class="bi bi-people"></i><span>Parties</span>

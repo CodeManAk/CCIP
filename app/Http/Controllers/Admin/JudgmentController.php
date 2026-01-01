@@ -3,56 +3,63 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Judgment;
-use App\Models\Cases as CaseModel;
 use Illuminate\Http\Request;
 
 class JudgmentController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        $judgments = Judgment::with('case')->latest()->get();
-        return view('admin.judgments.index', compact('judgments'));
+        //
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        $cases = CaseModel::all();
-        return view('admin.judgments.create', compact('cases'));
+        //
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
-        $request->validate([
-            'case_id' => 'required',
-            'judgment_date' => 'required|date',
-            'title' => 'required',
-            'summary' => 'required'
-        ]);
-
-        Judgment::create($request->all());
-
-        return redirect()->route('admin.judgments.index')
-                         ->with('success', 'Judgment added successfully');
+        //
     }
 
-    public function edit(Judgment $judgment)
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
-        $cases = CaseModel::all();
-        return view('admin.judgments.edit', compact('judgment','cases'));
+        //
     }
 
-    public function update(Request $request, Judgment $judgment)
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
     {
-        $judgment->update($request->all());
-
-        return redirect()->route('admin.judgments.index')
-                         ->with('success', 'Judgment updated');
+        //
     }
 
-    public function destroy(Judgment $judgment)
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
     {
-        $judgment->delete();
-        return back()->with('success','Judgment deleted');
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 }

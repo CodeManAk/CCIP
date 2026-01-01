@@ -99,7 +99,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
         ->name('hearing.new');
 
     // Judgments for a case
-    // Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
+    Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
 
     // Case Types
     // DataTables AJAX (custom)
@@ -111,33 +111,10 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
         ->except(['show']); // optional: remove show if unused
 
     // Judgments
-    // Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
-    // Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
-    // Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
+    Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
+    Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
+    Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Judgments (ADMIN – COMPLETE CRUD)
-    |--------------------------------------------------------------------------
-    */
-    Route::get('judgments', [JudgmentController::class, 'index'])
-        ->name('judgments.index');
-
-    Route::get('cases/{case}/judgments/create', [JudgmentController::class, 'create'])
-        ->name('judgments.create');
-
-    Route::post('cases/{case}/judgments', [JudgmentController::class, 'store'])
-        ->name('judgments.store');
-
-    Route::get('judgments/{judgment}/edit', [JudgmentController::class, 'edit'])
-        ->name('judgments.edit');
-
-    Route::put('judgments/{judgment}', [JudgmentController::class, 'update'])
-        ->name('judgments.update');
-
-    Route::delete('judgments/{judgment}', [JudgmentController::class, 'destroy'])
-        ->name('judgments.destroy');
-        
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
     Route::get('/parties/data', [CasePartyController::class, 'data'])->name('parties.data');

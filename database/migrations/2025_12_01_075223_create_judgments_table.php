@@ -9,23 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-public function up()
-{
-    Schema::create('judgments', function (Blueprint $table) {
-        $table->id();
-        $table->unsignedBigInteger('case_id');
-        $table->date('judgment_date');
-        $table->string('title');
-        $table->longText('summary');
-        $table->string('document')->nullable();
-        $table->timestamps();
+    public function up()
+    {
+        Schema::create('judgments', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('case_id');
+            $table->string('judgment_title');
+            $table->string('judgment_pdf')->nullable();
+            $table->date('judgment_date');
+            $table->timestamps();
 
-        $table->foreign('case_id')
-              ->references('id')->on('cases')
-              ->onDelete('cascade');
-    });
-}
-
+            // Foreign key constraint
+            $table->foreign('case_id')->references('id')->on('cases')->onDelete('cascade');
+        });
+    }
 
     /**
      * Reverse the migrations.

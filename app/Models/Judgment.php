@@ -3,19 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Cases as CaseModel;   // <-- IMPORTANT: import your model
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Cases;   // <-- IMPORTANT: import your model
+
 class Judgment extends Model
 {
-    use HasFactory;
     protected $table = 'judgments';
 
     protected $fillable = [
         'case_id',
+        'judge_name',
         'judgment_date',
-        'title',
         'summary',
-        'document'
+        'status',
+        'file_path'
     ];
 
     public $timestamps = true;
@@ -25,6 +25,6 @@ class Judgment extends Model
      */
     public function case()
     {
-        return $this->belongsTo(CaseModel::class, 'case_id');
+        return $this->belongsTo(Cases::class, 'case_id');
     }
 }
