@@ -1,12 +1,11 @@
 <?php
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
 use App\Models\Hearing;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 
-class HearingController extends Controller
+class HearingController2 extends Controller
 {
     //
 public function index(Request $request)

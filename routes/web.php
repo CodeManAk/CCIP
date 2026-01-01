@@ -97,8 +97,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('/hearing/new/{id}', [HearingController::class, 'storeNew'])
         ->name('hearing.new');
 
-
-
     // Case Types
     // DataTables AJAX (custom)
     Route::post('case-types/data', [CaseTypeController::class, 'data'])
@@ -109,12 +107,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
         ->except(['show']); // optional: remove show if unused
 
     // Judgments
-    // Route::get('/cases/{id}/judgment/add', [JudgmentController::class, 'create'])->name('judgment.add');
-    // Route::post('/cases/{id}/judgment/store', [JudgmentController::class, 'store'])->name('judgment.store');
-    // Route::delete('/judgment/{id}', [JudgmentController::class, 'destroy'])->name('judgment.delete');
-     
-    // Judgments for a case
-    // Route::get('case/{id}/judgement/create', [JudgementController::class, 'create'])->name('case.judgement.create');
 
 
     /*
@@ -125,10 +117,11 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('/judgment', [JudgmentController::class, 'index'])
         ->name('judgment.index');
 
-    Route::get('/case/{id}/judgment/create', [JudgmentController::class, 'create'])->name('admin.case.judgment.create');
+    Route::get('/case/{id}/judgment/create', [JudgmentController::class, 'create'])
+        ->name('case.judgment.create');
 
     Route::post('/case/{id}/judgment', [JudgmentController::class, 'store'])
-        ->name('admin.case.judgment.store');
+        ->name('case.judgment.store');
 
     Route::get('judgment/{judgment}/edit', [JudgmentController::class, 'edit'])
         ->name('judgment.edit');
@@ -138,7 +131,10 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
     Route::delete('/judgment/{judgment}', [JudgmentController::class, 'destroy'])
         ->name('judgment.destroy');
-        
+
+
+
+
     // Party Management
     Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
     Route::get('/parties/data', [CasePartyController::class, 'data'])->name('parties.data');

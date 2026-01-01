@@ -129,17 +129,19 @@
             <i class="bi bi-folder2-open"></i><span>Manage Cases</span>
         </a>
         
+<
         <a href="{{ route('admin.hearing.index') }}" class="{{ request()->routeIs('admin.hearing.*') ? 'active' : '' }}">
             <i class="bi bi-calendar-event"></i><span>Hearings</span>
         </a>
         
-        <a href="{{ route('admin.judgment.index') }}" class="{{ request()->routeIs('admin.judgments.*') ? 'active' : '' }}">
+        <a href="{{ route('admin.judgment.index') }}" class="{{ request()->routeIs('admin.judgment.*') ? 'active' : '' }}">
             <i class="bi bi-file-earmark-text"></i><span>Judgments</span>
         </a>
         
         <a href="{{ route('admin.parties.index') }}" class="{{ request()->routeIs('admin.parties.*') ? 'active' : '' }}">
             <i class="bi bi-people"></i><span>Parties</span>
         </a>
+
 
         <a href="{{ route('admin.case-types.index') }}" class="{{ request()->routeIs('admin.case-types.*') ? 'active' : '' }}">
             <i class="bi bi-journal-text"></i><span>Case Types</span>
