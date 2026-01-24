@@ -18,12 +18,12 @@ use App\Http\Controllers\Client\ClientLoginController;
 use App\Http\Controllers\Client\ClientRegisterController;
 use App\Http\Controllers\Client\ClientCaseController;
 use App\Http\Controllers\Client\ClientCourtController;
+use App\Http\Controllers\Client\ClientAccountController;
 use App\Http\Controllers\ClientMessageController;
 
 // Other Controllers
 use App\Http\Controllers\CasePartyController;
 use App\Http\Controllers\HearingController;
-use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +35,15 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+// Public Controller routes
+use App\Http\Controllers\PublicController;
+
+Route::get('/public', [PublicController::class, 'index'])->name('public.index');
+Route::get('/search', [PublicController::class, 'search'])->name('public.search');
+Route::get('/cases/{id}', [PublicController::class, 'caseShow'])->name('public.case');
+Route::get('/judgments', [PublicController::class, 'judgments'])->name('public.judgments');
+Route::get('/judgments/{id}/download', [PublicController::class, 'judgmentDownload'])->name('public.judgment.download');
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +62,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('logout', function () {
         session()->forget('admin_token');
-        return redirect()->route('loginPage')->with('success', 'Logged out successfully');
+        return redirect()->route('public.index')->with('success', 'Logged out successfully');
     })->name('logout');
 
     // Admin Management
@@ -147,6 +156,8 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
 
     // --- Admin Inbox (New Feature) ---
     Route::get('/inbox', [AdminMessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/{id}', [AdminMessageController::class, 'show'])->name('messages.show');
+    Route::post('/messages/{id}/reply', [AdminMessageController::class, 'reply'])->name('messages.reply');
     Route::delete('/messages/{id}', [AdminMessageController::class, 'destroy'])->name('messages.destroy');
 });
 
@@ -179,5 +190,11 @@ Route::prefix('client')->name('client.')->group(function () {
 
         // Messaging (New Feature)
         Route::post('/send-message', [ClientMessageController::class, 'store'])->name('messages.store');
+        Route::get('/messages', [ClientMessageController::class, 'index'])->name('messages.index');
+
+        // Account Management
+        Route::get('/account', [ClientAccountController::class, 'show'])->name('account');
+        Route::post('/account/update', [ClientAccountController::class, 'updateProfile'])->name('account.update');
+        Route::post('/account/password', [ClientAccountController::class, 'updatePassword'])->name('account.password');
     });
 });

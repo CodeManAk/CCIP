@@ -5,9 +5,9 @@
     <div class="row">
         <div class="col-md-3">
             <div class="card border-0 shadow-sm p-3 text-center rounded-4">
-                <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}" class="rounded-circle mx-auto mb-3" width="80">
-                <h6 class="fw-bold">{{ Auth::user()->name }}</h6>
-                <p class="small text-muted">{{ Auth::user()->email }}</p>
+                <img src="https://ui-avatars.com/api/?name={{ optional(Auth::user())->name ?? session('client_name') ?? ($client->name ?? '') }}" class="rounded-circle mx-auto mb-3" width="80">
+                <h6 class="fw-bold">{{ optional(Auth::user())->name ?? session('client_name') ?? ($client->name ?? '') }}</h6>
+                <p class="small text-muted">{{ optional(Auth::user())->email ?? ($client->email ?? '') }}</p>
                 <hr>
                 <button class="btn btn-sm btn-outline-dark w-100 mb-2">Message Admin</button>
             </div>

@@ -44,7 +44,7 @@ class ClientLoginController extends Controller
         session()->forget(['client_id', 'client_name']);
         session()->flush();
 
-        return redirect()->route('client.login')->with('success', 'Logged out successfully');
+        return redirect()->route('public.index')->with('success', 'Logged out successfully');
     }
 }
 

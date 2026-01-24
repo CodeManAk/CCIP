@@ -44,4 +44,9 @@ class Cases extends Model
     {
         return $this->belongsTo(Court::class, 'court_id'); // if case has one court
     }
+
+    public function judgment()
+    {
+        return $this->hasOne(Judgment::class, 'case_id');
+    }
 }

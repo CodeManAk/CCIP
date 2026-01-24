@@ -12,26 +12,24 @@
                 <div class="row g-4">
                     <div class="col-md-6">
                         <label class="form-label fw-bold">Select Case</label>
-                        <select name="case_id" class="form-select shadow-none" required>
-                            <option value="">-- Select Active Case --</option>
-                            @foreach($cases as $case)
-                                <option value="{{ $case->id }}">{{ $case->case_number }} | {{ $case->title }}</option>
-                            @endforeach
-                        </select>
+                        @if($cases->isEmpty())
+                            <div class="alert alert-warning">No active cases available for adding a judgment. Cases that already have judgments are excluded.</div>
+                            <select name="case_id" class="form-select shadow-none" disabled>
+                                <option value="">-- No cases available --</option>
+                            </select>
+                        @else
+                            <select name="case_id" class="form-select shadow-none" required>
+                                <option value="">-- Select Active Case --</option>
+                                @foreach($cases as $case)
+                                    <option value="{{ $case->id }}">{{ $case->case_number }} | {{ $case->title }}</option>
+                                @endforeach
+                            </select>
+                        @endif
                     </div>
                     
                     <div class="col-md-6">
-                        <label class="form-label fw-bold">Delivery Date</label>
-                        <input type="date" name="delivery_date" class="form-control" required>
-                    </div>
-
-                    <div class="col-md-12">
-                        <label class="form-label fw-bold">Judgment File (PDF only)</label>
-                        <div class="input-group">
-                            <input type="file" name="judgment_pdf" class="form-control" accept=".pdf" required>
-                            <span class="input-group-text bg-light"><i class="bi bi-cloud-upload"></i></span>
-                        </div>
-                        <small class="text-muted">Max file size: 5MB</small>
+                        <label class="form-label fw-bold">Judgment Date</label>
+                        <input type="date" name="judgment_date" class="form-control" required>
                     </div>
 
                     <div class="col-md-12">

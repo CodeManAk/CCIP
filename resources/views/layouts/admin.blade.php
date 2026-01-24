@@ -161,22 +161,12 @@
         <a href="{{ route('admin.cases.index') }}" class="{{ request()->routeIs('admin.cases.*') ? 'active' : '' }}">
             <i class="bi bi-folder2-open"></i><span>Manage Cases</span>
         </a>
-<<<<<<< Updated upstream
-        
-<
-        <a href="{{ route('admin.hearing.index') }}" class="{{ request()->routeIs('admin.hearing.*') ? 'active' : '' }}">
-            <i class="bi bi-calendar-event"></i><span>Hearings</span>
-        </a>
-        
-        <a href="{{ route('admin.judgment.index') }}" class="{{ request()->routeIs('admin.judgment.*') ? 'active' : '' }}">
-=======
 
         <a href="{{ route('admin.hearing.index') }}" class="{{ request()->routeIs('admin.hearing.*') ? 'active' : '' }}">
             <i class="bi bi-calendar-event"></i><span>Hearings</span>
         </a>
 
         <a href="{{ route('admin.judgments.index') }}" class="{{ request()->routeIs('admin.judgments.*') ? 'active' : '' }}">
->>>>>>> Stashed changes
             <i class="bi bi-file-earmark-text"></i><span>Judgments</span>
         </a>
 

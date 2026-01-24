@@ -29,7 +29,7 @@
                             </span>
                         </td>
                         <td class="text-end px-4">
-                            <button class="btn btn-sm btn-outline-primary" onclick="viewMessage({{ $msg->id }})">Read & Reply</button>
+                            <a href="{{ route('admin.messages.show', $msg->id) }}" class="btn btn-sm btn-outline-primary">View & Reply</a>
                         </td>
                     </tr>
                     @empty

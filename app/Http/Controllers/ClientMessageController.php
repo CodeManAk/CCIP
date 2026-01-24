@@ -8,6 +8,14 @@ use Illuminate\Support\Facades\Auth;
 
 class ClientMessageController extends Controller
 {
+    public function index()
+    {
+        $messages = Message::where('user_id', Auth::id())
+                           ->orderBy('created_at', 'desc')
+                           ->paginate(20);
+        return view('client.messages.index', compact('messages'));
+    }
+
     public function store(Request $request)
     {
         // 1. Validation
@@ -24,10 +32,14 @@ class ClientMessageController extends Controller
             'is_replied' => false,
         ]);
 
-        // 3. AJAX Response
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Admin ko aapka sandesh bhej diya gaya hai.'
-        ]);
+        // 3. Response
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Admin ko aapka sandesh bhej diya gaya hai.'
+            ]);
+        }
+
+        return redirect()->route('client.messages.index')->with('success', 'Message sent successfully!');
     }
 }

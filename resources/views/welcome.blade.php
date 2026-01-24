@@ -46,11 +46,11 @@
                 <div class="card-body">
                     <h5 class="fw-bold"><i class="bi bi-person-lock me-2"></i>Client Portal</h5>
                     <p class="small">Are you a party to a case? Login to see private updates.</p>
-                    @auth('client')
+                    @if(session('client_id'))
                         <a href="{{ route('client.dashboard') }}" class="btn btn-sm btn-light text-primary fw-bold">My Dashboard</a>
                     @else
                         <a href="{{ route('client.login') }}" class="btn btn-sm btn-light text-primary fw-bold">Login / Register</a>
-                    @endauth
+                    @endif
                 </div>
             </div>
         </div>

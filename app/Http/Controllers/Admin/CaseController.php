@@ -9,6 +9,8 @@ use App\Models\Court;
 use App\Models\Hearing;
 use App\Models\Judge;
 use App\Models\Party;
+use App\Models\User;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Yajra\DataTables\DataTables;
@@ -62,7 +64,10 @@ class CaseController extends Controller
         $caseTypes = CaseType::all();
         $courts = Court::all(); // IMPORTANT FOR DROPDOWN
 
-        return view('admin.cases.create', compact('caseTypes', 'courts'));
+        // Load registered users to assign as clients in case creation
+        $clients = User::all();
+
+        return view('admin.cases.create', compact('caseTypes', 'courts', 'clients'));
     }
 
 
