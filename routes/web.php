@@ -23,10 +23,7 @@ use App\Http\Controllers\ClientMessageController;
 // Other Controllers
 use App\Http\Controllers\CasePartyController;
 use App\Http\Controllers\HearingController;
-<<<<<<< Updated upstream
 use Illuminate\Support\Facades\Route;
-=======
->>>>>>> Stashed changes
 
 /*
 |--------------------------------------------------------------------------
