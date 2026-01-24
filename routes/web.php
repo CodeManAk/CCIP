@@ -90,7 +90,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::post('case-types/data', [CaseTypeController::class, 'data'])->name('case-types.data');
     Route::resource('case-types', CaseTypeController::class)->except(['show']);
 
-<<<<<<< Updated upstream
     // Case Types
     // DataTables AJAX (custom)
     Route::post('case-types/data', [CaseTypeController::class, 'data'])
@@ -100,7 +99,7 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('case-types', CaseTypeController::class)
         ->except(['show']); // optional: remove show if unused
 
-    // Judgments
+
 
 
     /*
@@ -138,13 +137,11 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
         ->name('hearing.store');
 
     // Courts CRUD
-=======
     // --- Judgments (Full CRUD) ---
     Route::resource('judgments', JudgmentController::class);
     Route::get('judgments/{judgment}/download', [JudgmentController::class, 'download'])->name('judgments.download');
 
     // --- Courts & Judges ---
->>>>>>> Stashed changes
     Route::resource('courts', CourtController::class);
     Route::resource('judges', JudgeController::class);
 
@@ -183,8 +180,4 @@ Route::prefix('client')->name('client.')->group(function () {
         // Messaging (New Feature)
         Route::post('/send-message', [ClientMessageController::class, 'store'])->name('messages.store');
     });
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
 });
