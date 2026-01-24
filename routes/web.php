@@ -1,20 +1,32 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
+// Admin Controllers
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\Admin\CaseController;
 use App\Http\Controllers\Admin\CaseTypeController;
 use App\Http\Controllers\Admin\CourtController;
 use App\Http\Controllers\Admin\JudgeController;
 use App\Http\Controllers\Admin\JudgmentController;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\AdminLoginController;
-use App\Http\Controllers\CasePartyController;
-use App\Http\Controllers\Client\ClientCaseController;
-use App\Http\Controllers\Client\clientCourtcontroller;
+use App\Http\Controllers\Admin\AdminMessageController;
+
+// Client Controllers
 use App\Http\Controllers\Client\ClientDashboardController;
 use App\Http\Controllers\Client\ClientLoginController;
 use App\Http\Controllers\Client\ClientRegisterController;
+use App\Http\Controllers\Client\ClientCaseController;
+use App\Http\Controllers\Client\ClientCourtController;
+use App\Http\Controllers\ClientMessageController;
+
+// Other Controllers
+use App\Http\Controllers\CasePartyController;
 use App\Http\Controllers\HearingController;
+<<<<<<< Updated upstream
 use Illuminate\Support\Facades\Route;
+=======
+>>>>>>> Stashed changes
 
 /*
 |--------------------------------------------------------------------------
@@ -22,29 +34,28 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Public Welcome Page
+// Main Home Page (Public View)
 Route::get('/', function () {
     return view('welcome');
-});
-
-// Admin Login Routes
-Route::get('/admin/login', [AdminLoginController::class, 'loginPage'])->name('loginPage');
-Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
+})->name('home');
 
 /*
 |--------------------------------------------------------------------------
-| Admin Routes (Protected by 'admin.auth' middleware)
+| Admin Routes
 |--------------------------------------------------------------------------
 */
+
+// Admin Auth (Guest)
+Route::get('/admin/login', [AdminLoginController::class, 'loginPage'])->name('loginPage');
+Route::post('/admin/login', [AdminLoginController::class, 'login'])->name('admin.login.submit');
+
+// Admin Protected Routes
 Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(function () {
 
-    // Dashboard
+    // Dashboard & Logout
     Route::get('dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-
-    // Logout
     Route::get('logout', function () {
         session()->forget('admin_token');
-
         return redirect()->route('loginPage')->with('success', 'Logged out successfully');
     })->name('logout');
 
@@ -52,51 +63,37 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::get('add', [AdminController::class, 'showAddAdminForm'])->name('add.form');
     Route::post('add', [AdminController::class, 'storeAdmin'])->name('add.store');
 
-    // Case Management
-    Route::get('cases/data', [CaseController::class, 'data'])
-        ->name('cases.data');
+    // --- Case Management ---
+    Route::get('cases/data', [CaseController::class, 'data'])->name('cases.data');
+    Route::resource('cases', CaseController::class);
+    Route::get('case/view/{id}', [CaseController::class, 'viewCase'])->name('case.view');
+    // Common Judge fetching for cases
     Route::get('/get-judges/{courtId}', [JudgeController::class, 'getByCourt']);
 
-    Route::resource('cases', CaseController::class);
-
-    Route::get('case/view/{id}', [CaseController::class, 'viewCase'])
-        ->name('case.view');
-
-    //added by km
-    Route::get('/cases/{id}', [CaseController::class, 'show'])->name('admin.cases.show');
-
-
-    // // store Parties for a case
-
-    // Add Party
+    // --- Party Management ---
+    Route::get('/parties', [CasePartyController::class, 'index'])->name('parties.index');
+    Route::get('/parties/data', [CasePartyController::class, 'data'])->name('parties.data');
+    Route::get('/parties/{id}', [CasePartyController::class, 'show'])->name('parties.show');
     Route::post('case/{id}/party/store', [CasePartyController::class, 'store'])->name('party.store');
-    // Update Party
-    Route::post('party/{id}/update', [CaseController::class, 'updateParty'])
-        ->name('admin.party.update');
-    // Delete Party
-    Route::delete('/cases/party/{party}', [CasePartyController::class, 'destroy'])
-    ->name('cases.parties.destroy');
+    Route::post('party/{id}/update', [CaseController::class, 'updateParty'])->name('party.update');
+    Route::get('party/{id}/get', [CaseController::class, 'getParty'])->name('party.get');
+    Route::delete('/cases/party/{party}', [CasePartyController::class, 'destroy'])->name('parties.destroy');
 
-    // Fetch Party (AJAX for edit modal)
-    Route::get('party/{id}/get', [CaseController::class, 'getParty'])
-        ->name('admin.party.get');
-
-    // hearing show and edit
-    // hearing show and edit
+    // --- Hearing Management ---
     Route::get('hearing/index', [HearingController::class, 'index'])->name('hearing.index');
     Route::get('hearing/{id}/edit', [HearingController::class, 'edit'])->name('hearing.edit');
     Route::post('hearing/show', [HearingController::class, 'show'])->name('hearing.show');
     Route::put('/hearing/{id}', [HearingController::class, 'update'])->name('hearing.update');
     Route::post('hearing/description', [HearingController::class, 'getDescription'])->name('hearing.description');
-    
-    // Hearings for a case
-    // Route::post('case/{id}/hearing/create', [HearingController::class, 'store'] )->name('hearing.create');
-    Route::post('/hearing/old/{id}', [HearingController::class, 'storeOld'])
-        ->name('hearing.old');
+    Route::post('/hearing/old/{id}', [HearingController::class, 'storeOld'])->name('hearing.old');
+    Route::post('/hearing/new/{id}', [HearingController::class, 'storeNew'])->name('hearing.new');
+    Route::post('/hearing/{caseId}/store', [HearingController::class, 'store'])->name('hearing.store');
 
-    Route::post('/hearing/new/{id}', [HearingController::class, 'storeNew'])
-        ->name('hearing.new');
+    // --- Case Types ---
+    Route::post('case-types/data', [CaseTypeController::class, 'data'])->name('case-types.data');
+    Route::resource('case-types', CaseTypeController::class)->except(['show']);
 
+<<<<<<< Updated upstream
     // Case Types
     // DataTables AJAX (custom)
     Route::post('case-types/data', [CaseTypeController::class, 'data'])
@@ -144,37 +141,53 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
         ->name('hearing.store');
 
     // Courts CRUD
+=======
+    // --- Judgments (Full CRUD) ---
+    Route::resource('judgments', JudgmentController::class);
+    Route::get('judgments/{judgment}/download', [JudgmentController::class, 'download'])->name('judgments.download');
+
+    // --- Courts & Judges ---
+>>>>>>> Stashed changes
     Route::resource('courts', CourtController::class);
-    // Judges CRUD
     Route::resource('judges', JudgeController::class);
 
+    // --- Admin Inbox (New Feature) ---
+    Route::get('/inbox', [AdminMessageController::class, 'index'])->name('messages.index');
+    Route::delete('/messages/{id}', [AdminMessageController::class, 'destroy'])->name('messages.destroy');
 });
 
-// Route::resource('case-types', CaseTypeController::class);
+/*
+|--------------------------------------------------------------------------
+| Client Routes
+|--------------------------------------------------------------------------
+*/
 
 Route::prefix('client')->name('client.')->group(function () {
 
-    // Public Routes
+    // Auth (Guest)
     Route::get('/login', [ClientLoginController::class, 'loginPage'])->name('login');
     Route::post('/login', [ClientLoginController::class, 'login'])->name('login.submit');
-
-    // Registration Routes
     Route::get('/register', [ClientRegisterController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [ClientRegisterController::class, 'register'])->name('register.submit');
 
     // Auth Protected Routes
     Route::middleware('client.auth')->group(function () {
-
         Route::get('/dashboard', [ClientDashboardController::class, 'index'])->name('dashboard');
         Route::get('/logout', [ClientLoginController::class, 'logout'])->name('logout');
 
+        // Client Case Views
         Route::get('/cases', [ClientCaseController::class, 'index'])->name('cases.index');
         Route::get('/cases/{id}', [ClientCaseController::class, 'show'])->name('cases.show');
 
-        // Court View Only
+        // Client Court Views
         Route::get('/courts', [ClientCourtController::class, 'index'])->name('courts.index');
         Route::get('/courts/{id}', [ClientCourtController::class, 'show'])->name('courts.show');
 
+        // Messaging (New Feature)
+        Route::post('/send-message', [ClientMessageController::class, 'store'])->name('messages.store');
     });
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 });

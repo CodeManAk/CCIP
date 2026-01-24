@@ -75,35 +75,42 @@ class CaseController extends Controller
      *  STORE
      * ------------------------------------------------------------ */
     public function store(Request $request)
-    {
-        // dd($request->all());
-        $request->validate([
-            'case_number' => 'required|unique:cases,case_number',
-            'title' => 'required|string|max:255',
-            'case_type_id' => 'required|exists:case_types,id',
-            'year' => 'required|integer',
-            'filing_date' => 'required|date',
-            'status' => 'required|in:pending,disposed',
-            'isPublic' => 'required|in:on,off',
-            'description' => 'nullable|string',
+{
+    // Validation
+    $request->validate([
+        'case_number' => 'required|unique:cases,case_number',
+        'title' => 'required|string|max:255',
+        'case_type_id' => 'required|exists:case_types,id',
+        'year' => 'required|integer',
+        'filing_date' => 'required|date',
+        'status' => 'required|in:pending,disposed',
+        'isPublic' => 'required|in:on,off',
+        'description' => 'nullable|string',
+        'court_id' => 'required|exists:courts,id',
+        'judge_ids' => 'required|array',
+        'user_id' => 'required|exists:users,id',
+    ]);
 
-            'court_id' => 'required|exists:courts,id',
-            'judge_ids' => 'required|array',
+    // CREATE CASE
+    $case = Cases::create($request->except('_token', 'judge_ids'));
+
+    // SAVE PIVOT
+    foreach ($request->judge_ids as $judgeId) {
+        $case->judges()->attach($judgeId, [
+            'court_id' => $request->court_id,
         ]);
-
-        // CREATE CASE
-        $case = Cases::create($request->except('_token', 'judge_ids'));
-
-        // SAVE PIVOT
-        foreach ($request->judge_ids as $judgeId) {
-            $case->judges()->attach($judgeId, [
-                'court_id' => $request->court_id,
-            ]);
-        }
-
-        return redirect()->route('admin.cases.index')
-            ->with('success', 'Case added successfully');
     }
+
+    // AUTO NOTIFICATION (ADDED CODE)
+    Notification::create([
+        'user_id' => $request->user_id,
+        'message' => "New Case Added: #{$request->case_number} - {$request->title}. Check your dashboard."
+    ]);
+
+    return redirect()->route('admin.cases.index')
+        ->with('success', 'Case added successfully');
+}
+
 
     /** ------------------------------------------------------------
      *  EDIT PAGE

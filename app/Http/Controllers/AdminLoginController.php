@@ -42,4 +42,9 @@ class AdminLoginController extends Controller
 
         return redirect('/admin/dashboard')->with('token', $token);
     }
+
+    public function logout() {
+    auth()->logout();
+    return redirect('/'); 
+}
 }
