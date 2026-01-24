@@ -5,7 +5,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Cases;
+use App\Models\CaseModel;
 
 class Judgment extends Model
 {
@@ -14,7 +14,6 @@ class Judgment extends Model
     protected $fillable = [
         'case_id',
         'judge_name',
-        'title',
         'judgment_date',
         'summary',
         'status',
@@ -28,7 +27,7 @@ class Judgment extends Model
      */
     public function case()
     {
-        return $this->belongsTo(Cases::class, 'case_id');
+        return $this->belongsTo(CaseModel::class, 'case_id');
     }
 }
  // ...existing code...

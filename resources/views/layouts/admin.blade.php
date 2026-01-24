@@ -11,6 +11,9 @@
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ asset('css/ccip-tokens.css') }}">
+    <!-- Fallback relative path for environments served from a subfolder -->
+    <link rel="stylesheet" href="css/ccip-tokens.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/2.3.5/css/dataTables.dataTables.css" />
 
     <style>
@@ -146,9 +149,15 @@
             z-index: 1000;
         }
     </style>
+
+    /* debug indicator when APP_DEBUG=true */
+    @if(config('app.debug'))
+    body.debug { outline: 6px solid #ff2d95; }
+    @endif
+</style>
 </head>
 
-<body>
+<body class="{{ config('app.debug') ? 'debug' : '' }}">
 
     <!-- SIDEBAR -->
     <div class="sidebar" id="sidebar">
