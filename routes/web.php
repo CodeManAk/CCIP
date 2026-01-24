@@ -108,9 +108,6 @@ Route::middleware(['admin.auth'])->prefix('admin')->name('admin.')->group(functi
     Route::resource('case-types', CaseTypeController::class)
         ->except(['show']); // optional: remove show if unused
 
-
-
-
     /*
     |--------------------------------------------------------------------------
     | Judgments (ADMIN – COMPLETE CRUD)
